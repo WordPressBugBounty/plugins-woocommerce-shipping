@@ -26,7 +26,7 @@
 		}
 	},
 	"require": {
-		"automattic/jetpack-connection": "^9.1.2",
+		"automattic/jetpack-connection": "^9.19.0",
 		"automattic/jetpack-config": "^4.0.0",
 		"automattic/jetpack-autoloader": "^6.0.0",
 		"automattic/jetpack-status": "^7.0.1",
@@ -75,6 +75,10 @@
 		],
 		"qit:plugin-check": [
 			"pnpm run build && composer install && ./vendor/bin/qit run:plugin-check woocommerce-shipping --zip=woocommerce-shipping.zip"
+		],
+		"test": [
+			"Composer\\Config::disableProcessTimeout",
+			"bash tests/bin/run-tests.sh"
 		],
 		"phpcs": [
 			"phpcs -s -p"

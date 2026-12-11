@@ -7,12 +7,12 @@
  * Author URI: https://woocommerce.com/
  * Text Domain: woocommerce-shipping
  * Domain Path: /languages/
- * Version: 2.5.2
+ * Version: 2.5.3
  * Requires Plugins: woocommerce
  * Requires PHP: 7.4
- * Requires at least: 7.0
- * WC requires at least: 11.1
- * WC tested up to: 11.3
+ * Requires at least: 7.1
+ * WC requires at least: 11.2
+ * WC tested up to: 11.4
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  *
@@ -38,7 +38,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WCSHIPPING_VERSION', '2.5.2' ); // WRCS: DEFINED_VERSION.
+define( 'WCSHIPPING_VERSION', '2.5.3' ); // WRCS: DEFINED_VERSION.
 define( 'WCSHIPPING_PLUGIN_FILE', __FILE__ );
 define( 'WCSHIPPING_PLUGIN_DIR', __DIR__ );
 define( 'WCSHIPPING_PLUGIN_DIST_DIR', WCSHIPPING_PLUGIN_DIR . '/dist/' );

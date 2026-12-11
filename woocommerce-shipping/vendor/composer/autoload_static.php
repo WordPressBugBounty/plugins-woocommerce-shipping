@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitebd6fdba583f8bd650c84f8c87d620a3
+class ComposerStaticInitb1169106f714d8166e42df8221d74463
 {
     public static $files = array (
         '3773ef3f09c37da5478d578e32b03a4b' => __DIR__ . '/..' . '/automattic/jetpack-assets/actions.php',
@@ -41,6 +41,9 @@ class ComposerStaticInitebd6fdba583f8bd650c84f8c87d620a3
     public static $classMap = array (
         'Automattic\\Jetpack\\A8c_Mc_Stats' => __DIR__ . '/..' . '/automattic/jetpack-a8c-mc-stats/src/class-a8c-mc-stats.php',
         'Automattic\\Jetpack\\Admin_UI\\Admin_Menu' => __DIR__ . '/..' . '/automattic/jetpack-admin-ui/src/class-admin-menu.php',
+        'Automattic\\Jetpack\\Admin_UI\\Admin_Shell' => __DIR__ . '/..' . '/automattic/jetpack-admin-ui/src/class-admin-shell.php',
+        'Automattic\\Jetpack\\Admin_UI\\Media_Library' => __DIR__ . '/..' . '/automattic/jetpack-admin-ui/src/class-media-library.php',
+        'Automattic\\Jetpack\\Admin_UI\\Page_Handles' => __DIR__ . '/..' . '/automattic/jetpack-admin-ui/src/class-page-handles.php',
         'Automattic\\Jetpack\\Assets' => __DIR__ . '/..' . '/automattic/jetpack-assets/src/class-assets.php',
         'Automattic\\Jetpack\\Assets\\Script_Data' => __DIR__ . '/..' . '/automattic/jetpack-assets/src/class-script-data.php',
         'Automattic\\Jetpack\\Assets\\Semver' => __DIR__ . '/..' . '/automattic/jetpack-assets/src/class-semver.php',
@@ -58,6 +61,7 @@ class ComposerStaticInitebd6fdba583f8bd650c84f8c87d620a3
         'Automattic\\Jetpack\\Connection\\Connection_Health_Test_Base' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/health/class-connection-health-test-base.php',
         'Automattic\\Jetpack\\Connection\\Connection_Health_Tests' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/health/class-connection-health-tests.php',
         'Automattic\\Jetpack\\Connection\\Connection_Notice' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/class-connection-notice.php',
+        'Automattic\\Jetpack\\Connection\\Debug_Data' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/class-debug-data.php',
         'Automattic\\Jetpack\\Connection\\Error_Handler' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/class-error-handler.php',
         'Automattic\\Jetpack\\Connection\\External_Storage' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/class-external-storage.php',
         'Automattic\\Jetpack\\Connection\\Initial_State' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/class-initial-state.php',
@@ -69,8 +73,10 @@ class ComposerStaticInitebd6fdba583f8bd650c84f8c87d620a3
         'Automattic\\Jetpack\\Connection\\Package_Version_Tracker' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/class-package-version-tracker.php',
         'Automattic\\Jetpack\\Connection\\Plugin' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/class-plugin.php',
         'Automattic\\Jetpack\\Connection\\Plugin_Storage' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/class-plugin-storage.php',
+        'Automattic\\Jetpack\\Connection\\Protected_Owner' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/class-protected-owner.php',
         'Automattic\\Jetpack\\Connection\\REST_Connector' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/class-rest-connector.php',
         'Automattic\\Jetpack\\Connection\\REST_Jetpack_AI_JWT' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/class-rest-jetpack-ai-jwt.php',
+        'Automattic\\Jetpack\\Connection\\Registration_Failure' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/class-registration-failure.php',
         'Automattic\\Jetpack\\Connection\\Rest_Authentication' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/class-rest-authentication.php',
         'Automattic\\Jetpack\\Connection\\SSO' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/sso/class-sso.php',
         'Automattic\\Jetpack\\Connection\\SSO\\Force_2FA' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/sso/class-force-2fa.php',
@@ -95,6 +101,8 @@ class ComposerStaticInitebd6fdba583f8bd650c84f8c87d620a3
         'Automattic\\Jetpack\\Constants' => __DIR__ . '/..' . '/automattic/jetpack-constants/src/class-constants.php',
         'Automattic\\Jetpack\\CookieState' => __DIR__ . '/..' . '/automattic/jetpack-status/src/class-cookiestate.php',
         'Automattic\\Jetpack\\Errors' => __DIR__ . '/..' . '/automattic/jetpack-status/src/class-errors.php',
+        'Automattic\\Jetpack\\Feature_Flags\\Feature_Flags' => __DIR__ . '/..' . '/automattic/jetpack-feature-flags/src/class-feature-flags.php',
+        'Automattic\\Jetpack\\Feature_Policy' => __DIR__ . '/..' . '/automattic/jetpack-status/src/class-feature-policy.php',
         'Automattic\\Jetpack\\Files' => __DIR__ . '/..' . '/automattic/jetpack-status/src/class-files.php',
         'Automattic\\Jetpack\\Heartbeat' => __DIR__ . '/..' . '/automattic/jetpack-connection/src/class-heartbeat.php',
         'Automattic\\Jetpack\\IP\\Utils' => __DIR__ . '/..' . '/automattic/jetpack-ip/src/class-utils.php',
@@ -138,6 +146,7 @@ class ComposerStaticInitebd6fdba583f8bd650c84f8c87d620a3
         'Automattic\\WCShipping\\Checkout\\StoreNotice' => __DIR__ . '/../..' . '/src/Checkout/StoreNotice.php',
         'Automattic\\WCShipping\\Checkout\\StoreNoticeTypes' => __DIR__ . '/../..' . '/src/Checkout/StoreNoticeTypes.php',
         'Automattic\\WCShipping\\Connect\\ConnectServerErrorCodes' => __DIR__ . '/../..' . '/src/Connect/ConnectServerErrorCodes.php',
+        'Automattic\\WCShipping\\Connect\\PdfResponse' => __DIR__ . '/../..' . '/src/Connect/PdfResponse.php',
         'Automattic\\WCShipping\\Customs\\CustomsRequirementsRESTController' => __DIR__ . '/../..' . '/src/Customs/CustomsRequirementsRESTController.php',
         'Automattic\\WCShipping\\DOM\\Manipulation' => __DIR__ . '/../..' . '/src/DOM/Manipulation.php',
         'Automattic\\WCShipping\\Emails\\WC_Admin_Return_Label_Email' => __DIR__ . '/../..' . '/src/Emails/WC_Admin_Return_Label_Email.php',
@@ -145,6 +154,7 @@ class ComposerStaticInitebd6fdba583f8bd650c84f8c87d620a3
         'Automattic\\WCShipping\\Exceptions\\RESTRequestException' => __DIR__ . '/../..' . '/src/Exceptions/RESTRequestException.php',
         'Automattic\\WCShipping\\FeatureFlags\\FeatureFlags' => __DIR__ . '/../..' . '/src/FeatureFlags/FeatureFlags.php',
         'Automattic\\WCShipping\\Fulfillments\\FulfillmentNotificationType' => __DIR__ . '/../..' . '/src/Fulfillments/FulfillmentNotificationType.php',
+        'Automattic\\WCShipping\\Fulfillments\\FulfillmentsPrivacy' => __DIR__ . '/../..' . '/src/Fulfillments/FulfillmentsPrivacy.php',
         'Automattic\\WCShipping\\Fulfillments\\FulfillmentsService' => __DIR__ . '/../..' . '/src/Fulfillments/FulfillmentsService.php',
         'Automattic\\WCShipping\\Fulfillments\\ShippingFulfillment' => __DIR__ . '/../..' . '/src/Fulfillments/ShippingFulfillment.php',
         'Automattic\\WCShipping\\Fulfillments\\ShippingFulfillmentsDataStore' => __DIR__ . '/../..' . '/src/Fulfillments/ShippingFulfillmentsDataStore.php',
@@ -166,6 +176,7 @@ class ComposerStaticInitebd6fdba583f8bd650c84f8c87d620a3
         'Automattic\\WCShipping\\LabelPurchase\\LabelRefundRESTController' => __DIR__ . '/../..' . '/src/LabelPurchase/LabelRefundRESTController.php',
         'Automattic\\WCShipping\\LabelPurchase\\LabelStatusController' => __DIR__ . '/../..' . '/src/LabelPurchase/LabelStatusController.php',
         'Automattic\\WCShipping\\LabelPurchase\\OrdersShippingContextRESTController' => __DIR__ . '/../..' . '/src/LabelPurchase/OrdersShippingContextRESTController.php',
+        'Automattic\\WCShipping\\LabelPurchase\\PackageMeta' => __DIR__ . '/../..' . '/src/LabelPurchase/PackageMeta.php',
         'Automattic\\WCShipping\\LabelPurchase\\View' => __DIR__ . '/../..' . '/src/LabelPurchase/View.php',
         'Automattic\\WCShipping\\LabelPurchase\\ViewService' => __DIR__ . '/../..' . '/src/LabelPurchase/ViewService.php',
         'Automattic\\WCShipping\\LabelRate\\LabelRateRESTController' => __DIR__ . '/../..' . '/src/LabelRate/LabelRateRESTController.php',
@@ -280,9 +291,9 @@ class ComposerStaticInitebd6fdba583f8bd650c84f8c87d620a3
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitebd6fdba583f8bd650c84f8c87d620a3::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitebd6fdba583f8bd650c84f8c87d620a3::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitebd6fdba583f8bd650c84f8c87d620a3::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitb1169106f714d8166e42df8221d74463::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitb1169106f714d8166e42df8221d74463::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitb1169106f714d8166e42df8221d74463::$classMap;
 
         }, null, ClassLoader::class);
     }

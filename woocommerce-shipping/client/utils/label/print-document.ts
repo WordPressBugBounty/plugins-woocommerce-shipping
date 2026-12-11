@@ -50,14 +50,14 @@ const loadDocumentInFrame = ( url: string ) =>
 		document.body.appendChild( iframe );
 	} );
 
-const buildBlob = ( b64Content: string, mimeType: string ) => {
+const buildBlob = ( b64Content: string ) => {
 	const rawData = atob( b64Content );
 	const rawDataLen = rawData.length;
 	const binData = new Uint8Array( new ArrayBuffer( rawDataLen ) );
 	for ( let i = 0; i < rawDataLen; i++ ) {
 		binData[ i ] = rawData.charCodeAt( i );
 	}
-	return new Blob( [ binData ], { type: mimeType } );
+	return new Blob( [ binData ], { type: 'application/pdf' } );
 };
 
 /**
@@ -74,11 +74,8 @@ const buildBlob = ( b64Content: string, mimeType: string ) => {
  * - default (browser cannot render PDFs at all): always resolves; the iframe
  *   load triggers a Download prompt, and we do not wait for it.
  */
-export const printDocument = (
-	{ b64Content, mimeType }: PDFJson,
-	fileName: string
-) => {
-	const blob = buildBlob( b64Content, mimeType );
+export const printDocument = ( { b64Content }: PDFJson, fileName: string ) => {
+	const blob = buildBlob( b64Content );
 	const blobUrl =
 		getPDFSupport() !== 'ie' ? URL.createObjectURL( blob ) : null; // IE has no use for "blob:" URLs
 

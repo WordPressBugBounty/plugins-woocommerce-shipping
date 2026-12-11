@@ -15,7 +15,10 @@ import type {
 	ScanFormApiError,
 	ScanFormErrorData,
 } from 'types';
-import { splitLabelsByDestination } from 'utils/scan-form';
+import {
+	getMixedProviderGroups,
+	splitLabelsByDestination,
+} from 'utils/scan-form';
 import {
 	getCreateScanFormPath,
 	getScanFormOriginsPath,
@@ -188,6 +191,7 @@ export const useScanFormState = () => {
 					not_found: response.not_found ?? [],
 					invalid_site: response.invalid_site ?? [],
 					excluded_labels: response.excluded_labels ?? {},
+					eligible_by_provider: response.eligible_by_provider ?? {},
 				} );
 
 				// Check if the eligible batch spans domestic and international.
@@ -221,12 +225,25 @@ export const useScanFormState = () => {
 		}
 	}, [ selectedLabels, labels ] );
 
+	const mixedProviderGroups = useMemo(
+		() =>
+			getMixedProviderGroups(
+				reviewResult?.eligible_by_provider ?? {},
+				labels
+			),
+		[ reviewResult, labels ]
+	);
+
 	/**
 	 * Create ScanForm from eligible labels (or specific label IDs if provided)
 	 */
 	const createScanForm = useCallback(
 		async ( labelIds?: number[] ) => {
 			const labelsToProcess = labelIds ?? reviewResult?.eligible ?? [];
+
+			if ( ! labelIds && mixedProviderGroups.length > 0 ) {
+				return;
+			}
 
 			if ( labelsToProcess.length === 0 ) {
 				setError(
@@ -383,7 +400,7 @@ export const useScanFormState = () => {
 				setIsCreating( false );
 			}
 		},
-		[ reviewResult, labels ]
+		[ reviewResult, labels, mixedProviderGroups ]
 	);
 
 	/**
@@ -497,6 +514,7 @@ export const useScanFormState = () => {
 		failedLabelsError,
 		excludedLabels,
 		mixedBatchNotice,
+		mixedProviderGroups,
 		partialFailureMessage,
 		partialFailureLabelIds,
 		showLabelSelectionStep,

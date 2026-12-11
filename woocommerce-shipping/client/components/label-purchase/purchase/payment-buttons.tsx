@@ -26,6 +26,7 @@ import { uniq } from 'lodash';
 import {
 	canManagePayments as canManagePaymentsUtil,
 	getAddPaymentMethodURL,
+	getCardNotFoundMessage,
 	getParentIdFromSubItemId,
 	getUPSDAPTosApprovedVersionsFromError,
 	hasPaymentMethod,
@@ -53,10 +54,11 @@ import {
 import { dispatch, select, useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
 import { labelPurchaseStore } from 'data/label-purchase';
+import { addressStore } from 'data/address';
 import { EssentialDetails } from '../essential-details';
 import { recordEvent } from 'utils/tracks';
 import { getConnectServerErrorCodes } from 'utils/config';
-import { LABEL_PURCHASE_STATUS } from 'data/constants';
+import { ADDRESS_TYPES, LABEL_PURCHASE_STATUS } from 'data/constants';
 import { UPSDAPTos } from 'components/carrier/upsdap/upsdap-tos';
 import { FedExTos } from 'components/carrier/fedex/fedex-tos';
 import apiFetch from '@wordpress/api-fetch';
@@ -177,6 +179,36 @@ export const PaymentButtons = ( { order }: PaymentButtonsProps ) => {
 			</Notice.Actions>
 		</Notice.Root>
 	) : null;
+	const isDestinationVerified = useSelect(
+		( s ) =>
+			s( addressStore ).getIsAddressVerified( ADDRESS_TYPES.DESTINATION ),
+		[]
+	);
+	const unverifiedDestinationNotice =
+		! isDestinationVerified &&
+		! hasPurchasedLabel( false ) &&
+		! getCurrentShipmentIsReturn() ? (
+			<Notice.Root
+				className="purchase-label-unverified-destination-notice"
+				intent="warning"
+			>
+				<Notice.Description>
+					<Text>
+						{ __(
+							'The shipping address has not been verified. Carriers deliver by postcode and may print a different city on the label than the one entered.',
+							'woocommerce-shipping'
+						) }
+					</Text>
+				</Notice.Description>
+				<Notice.Actions>
+					<Notice.ActionButton
+						onClick={ () => requestDestinationAddressModal( null ) }
+					>
+						{ __( 'Review address', 'woocommerce-shipping' ) }
+					</Notice.ActionButton>
+				</Notice.Actions>
+			</Notice.Root>
+		) : null;
 	const [ UPSDAPTosError, setUPSDAPTosError ] =
 		useState< LabelPurchaseError | null >( null );
 	const [ fedExTosError, setFedExTosError ] =
@@ -918,6 +950,7 @@ export const PaymentButtons = ( { order }: PaymentButtonsProps ) => {
 				/>
 			) }
 			<Flex className="purchase-label-buttons" direction="column">
+				{ unverifiedDestinationNotice }
 				{ fedExPhoneNotice }
 				{ canPurchase() && (
 					<>
@@ -995,6 +1028,9 @@ export const PaymentButtons = ( { order }: PaymentButtonsProps ) => {
 									'woocommerce-shipping'
 								) }
 								buttonDescription={ addCardButtonDescription }
+								notFoundMessage={ getCardNotFoundMessage( {
+									accountSettings,
+								} ) }
 							/>
 						) : (
 							<LegacyNotice

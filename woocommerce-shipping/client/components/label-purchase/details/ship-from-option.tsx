@@ -1,9 +1,5 @@
 import { type MouseEvent } from 'react';
-import {
-	__experimentalText as Text,
-	Flex,
-	MenuItem,
-} from '@wordpress/components';
+import { Flex, MenuItem } from '@wordpress/components';
 import { __, _x, sprintf } from '@wordpress/i18n';
 import { addressToString } from 'utils';
 import { OriginAddress } from 'types';
@@ -59,7 +55,7 @@ export const ShipFromOption = ( {
 								address.name ?? ''
 						  ) }
 				</sub>
-				<Text truncate={ false }>{ addressToString( address ) }</Text>
+				<span>{ addressToString( address ) }</span>
 				{ onEdit && (
 					<Link
 						onClick={ ( e: MouseEvent ) => {

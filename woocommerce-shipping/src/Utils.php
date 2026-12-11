@@ -211,6 +211,26 @@ class Utils {
 	}
 
 	/**
+	 * Get the refunded units of each line item, in one pass over the order's refunds.
+	 *
+	 * Gives the same numbers as WC_Order::get_qty_refunded_for_item(), which loops over every
+	 * refund each time it is called.
+	 *
+	 * @param \WC_Order $order The order.
+	 * @return array<int, int> Line item ID => refunded units, as a positive number.
+	 */
+	public static function get_refunded_quantities( \WC_Order $order ): array {
+		$quantities = array();
+		foreach ( $order->get_refunds() as $refund ) {
+			foreach ( $refund->get_items( 'line_item' ) as $refunded_item ) {
+				$item_id                = absint( $refunded_item->get_meta( '_refunded_item_id' ) );
+				$quantities[ $item_id ] = ( $quantities[ $item_id ] ?? 0 ) + $refunded_item->get_quantity();
+			}
+		}
+		return array_map( 'absint', $quantities );
+	}
+
+	/**
 	 * Get the base tracking URL for a carrier based on their ID.
 	 *
 	 * @param string $carrier_id Carrier ID (e.g., 'ups', 'usps', 'fedex', 'dhlexpress').
@@ -258,6 +278,46 @@ class Utils {
 		}
 
 		return in_array( $screen->id, array( 'woocommerce_page_wc-orders', 'edit-shop_order', 'shop_order' ), true );
+	}
+
+	/**
+	 * Checks if the current admin screen is one where WooCommerce Shipping notices belong:
+	 * the shipping screens (see is_shipping_screen()) and the Plugins page.
+	 *
+	 * @return bool
+	 */
+	public static function is_shipping_admin_screen(): bool {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+		if ( ! $screen ) {
+			return false;
+		}
+
+		return 'plugins' === $screen->base || self::is_shipping_screen();
+	}
+
+	/**
+	 * Checks if the current admin screen is a shipping screen: WooCommerce > Settings > Shipping,
+	 * or the orders list and order edit pages (HPOS or classic).
+	 *
+	 * Messages sent by the Connect Server show only here.
+	 *
+	 * @return bool
+	 */
+	public static function is_shipping_screen(): bool {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+		if ( ! $screen ) {
+			return false;
+		}
+
+		if ( self::is_orders_screen() ) {
+			return true;
+		}
+
+		$tab = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reading the current screen's tab, no DB operation.
+
+		return 'woocommerce_page_wc-settings' === $screen->base && 'shipping' === $tab;
 	}
 
 	public static function is_next(): bool {

@@ -8,7 +8,7 @@
  */
 
 import { getProtocol } from '@wordpress/url';
-import { sprintf, _n } from '@wordpress/i18n';
+import { __, sprintf, _n } from '@wordpress/i18n';
 import type { ScanFormLabel } from 'types';
 
 const SAFE_URL_PROTOCOLS = [ 'http:', 'https:' ];
@@ -68,6 +68,25 @@ export const getExclusionNotice = ( reason: string, count: number ): string =>
 	);
 
 /**
+ * Get the text to show when no selected label can go on a SCAN Form.
+ *
+ * Shows the server's reason, so the merchant knows what to fix.
+ *
+ * @param message Error message from the SCAN Form create request.
+ * @return Text to show in the all-labels-failed notice.
+ */
+export const getAllLabelsFailedMessage = ( message?: string ): string => {
+	const reason = message?.trim();
+	if ( reason ) {
+		return reason;
+	}
+	return __(
+		'None of the selected labels can be added to a SCAN Form. Labels must have a USPS tracking number, a shipment date of today or later, and must not already be on a SCAN Form.',
+		'woocommerce-shipping'
+	);
+};
+
+/**
  * Check whether a label has been classified as a domestic USPS shipment.
  */
 export const isDomesticShipment = ( label: ScanFormLabel ): boolean =>
@@ -102,4 +121,71 @@ export const splitLabelsByDestination = (
 	}
 
 	return { domestic, international };
+};
+
+/**
+ * Get the eligible label groups to show when a SCAN Form batch is blocked.
+ *
+ * One USPS SCAN Form can hold labels from one provider only, and the modal
+ * sends one create request — and so one SCAN Form — per destination bucket.
+ * So only a bucket whose own labels span two or more providers has to be
+ * blocked: a selection whose domestic labels all come from one provider and
+ * whose international labels all come from another is valid.
+ *
+ * When a bucket does mix, the returned groups cover every label the batch
+ * would send, not only that bucket's. The review step shows them in place of
+ * the eligible list and asks the merchant to select one group at a time, so a
+ * label left out of them is a label they never see and never scan-form.
+ *
+ * @param eligibleByProvider Eligible label IDs keyed by provider, from the review response.
+ * @param labels             Label objects carrying is_domestic.
+ * @return Every eligible provider group when a destination bucket mixes providers, otherwise an empty array.
+ */
+export const getMixedProviderGroups = (
+	eligibleByProvider: Partial< Record< string, number[] > >,
+	labels: ScanFormLabel[]
+): number[][] => {
+	const providerByLabelId = new Map< number, string >();
+	for ( const [ providerId, labelIds ] of Object.entries(
+		eligibleByProvider
+	) ) {
+		if ( ! Array.isArray( labelIds ) ) {
+			continue;
+		}
+		for ( const labelId of labelIds ) {
+			providerByLabelId.set( labelId, providerId );
+		}
+	}
+
+	// Mirror the create path: a label with no known destination is never sent.
+	const { domestic, international } = splitLabelsByDestination(
+		[ ...providerByLabelId.keys() ],
+		labels
+	);
+
+	const groupsIn = ( bucket: number[] ): Map< string, number[] > => {
+		const groups = new Map< string, number[] >();
+		for ( const labelId of bucket ) {
+			const providerId = providerByLabelId.get( labelId );
+			if ( undefined === providerId ) {
+				continue;
+			}
+			const group = groups.get( providerId );
+			if ( group ) {
+				group.push( labelId );
+			} else {
+				groups.set( providerId, [ labelId ] );
+			}
+		}
+		return groups;
+	};
+
+	const isBlocked = [ domestic, international ].some(
+		( bucket ) => groupsIn( bucket ).size > 1
+	);
+	if ( ! isBlocked ) {
+		return [];
+	}
+
+	return [ ...groupsIn( [ ...domestic, ...international ] ).values() ];
 };

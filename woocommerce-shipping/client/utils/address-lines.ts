@@ -19,6 +19,16 @@ export const ADDRESS_2_MAX_LENGTH = 35;
 export const ADDRESS_2_SPLIT_MAX_LENGTH = 200;
 export const ADDRESS_2_SPLIT_MAX_WORDS = 50;
 
+/**
+ * Longest street line the split still handles, in characters.
+ *
+ * Checkout and the Store API do not cap `address_1` either, and the split's
+ * regular expressions take quadratic time on a long street line, which froze
+ * the label purchase screen. No real street line is this long, so both lines
+ * are returned unchanged instead.
+ */
+export const ADDRESS_1_SPLIT_MAX_LENGTH = 500;
+
 const escapeRegExp = ( value: string ) =>
 	value.replace( /[.*+?^${}()|[\]\\/]/g, '\\$&' );
 
@@ -50,7 +60,10 @@ export const separateAddressLines = (
 		return [ street, unit ];
 	}
 
-	if ( unit.length > ADDRESS_2_SPLIT_MAX_LENGTH ) {
+	if (
+		street.length > ADDRESS_1_SPLIT_MAX_LENGTH ||
+		unit.length > ADDRESS_2_SPLIT_MAX_LENGTH
+	) {
 		return [ street, unit ];
 	}
 

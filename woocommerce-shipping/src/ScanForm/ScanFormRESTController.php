@@ -433,12 +433,13 @@ class ScanFormRESTController extends WCShippingRESTController {
 		if ( empty( $non_envelope_label_ids ) ) {
 			return new WP_REST_Response(
 				array(
-					'success'         => true,
-					'eligible'        => array(),
-					'already_scanned' => array(),
-					'not_found'       => array(),
-					'invalid_site'    => array(),
-					'excluded_labels' => $excluded_labels,
+					'success'              => true,
+					'eligible'             => array(),
+					'already_scanned'      => array(),
+					'not_found'            => array(),
+					'invalid_site'         => array(),
+					'excluded_labels'      => $excluded_labels,
+					'eligible_by_provider' => new \stdClass(),
 				),
 				200
 			);
@@ -476,14 +477,43 @@ class ScanFormRESTController extends WCShippingRESTController {
 		// Return review results.
 		return new WP_REST_Response(
 			array(
-				'success'         => true,
-				'eligible'        => $response->eligible ?? array(),
-				'already_scanned' => $response->already_scanned ?? array(),
-				'not_found'       => $response->not_found ?? array(),
-				'invalid_site'    => $response->invalid_site ?? array(),
-				'excluded_labels' => $excluded_labels,
+				'success'              => true,
+				'eligible'             => $response->eligible ?? array(),
+				'already_scanned'      => $response->already_scanned ?? array(),
+				'not_found'            => $response->not_found ?? array(),
+				'invalid_site'         => $response->invalid_site ?? array(),
+				'excluded_labels'      => $excluded_labels,
+				'eligible_by_provider' => $this->get_eligible_by_provider( $response ),
 			),
 			200
 		);
+	}
+
+	/**
+	 * Read the eligible label IDs grouped by label provider from a review response.
+	 *
+	 * One SCAN Form can hold labels from one provider only. An older Connect Server
+	 * does not send the groups; the result is then empty and the client skips the check.
+	 *
+	 * @param object $response Decoded Connect Server review response.
+	 *
+	 * @return object Label IDs keyed by provider ID, as an object so it stays a JSON object when empty.
+	 */
+	private function get_eligible_by_provider( $response ): object {
+		$groups = array();
+
+		if ( ! isset( $response->eligible_by_provider ) || ! is_object( $response->eligible_by_provider ) ) {
+			return (object) $groups;
+		}
+
+		foreach ( get_object_vars( $response->eligible_by_provider ) as $provider_id => $label_ids ) {
+			$provider_id = sanitize_key( (string) $provider_id );
+			if ( '' === $provider_id || ! is_array( $label_ids ) || empty( $label_ids ) ) {
+				continue;
+			}
+			$groups[ $provider_id ] = array_values( array_map( 'intval', $label_ids ) );
+		}
+
+		return (object) $groups;
 	}
 }

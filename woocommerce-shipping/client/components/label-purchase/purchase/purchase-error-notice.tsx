@@ -23,14 +23,24 @@ export const PurchaseErrorNotice = withBoundary(
 	( { label }: PurchaseErrorNoticeProps ) => {
 		const {
 			labels: { labelStatusUpdateErrors },
+			rates: { userRateFetchNonce },
 			account: { getSubscriptionId },
 			nextDesign,
 		} = useLabelPurchaseContext();
-		if (
-			! label ||
-			labelStatusUpdateErrors.length < 1 ||
-			label?.status !== LABEL_PURCHASE_STATUS.PURCHASE_ERROR
-		) {
+		if ( label?.status !== LABEL_PURCHASE_STATUS.PURCHASE_ERROR ) {
+			return null;
+		}
+
+		// The status errors live in memory only, so a reload loses them. Fall
+		// back to the reason saved on the failed label until the merchant
+		// requests rates, which is also what dismisses the in-memory errors.
+		const savedErrors =
+			label.error && userRateFetchNonce === 0 ? [ label.error ] : [];
+		const errors =
+			labelStatusUpdateErrors.length > 0
+				? labelStatusUpdateErrors
+				: savedErrors;
+		if ( errors.length < 1 ) {
 			return null;
 		}
 
@@ -47,7 +57,7 @@ export const PurchaseErrorNotice = withBoundary(
 		 * to the label object on the Connect Server, but that requires a DB
 		 * migration to add the column to the shipping_labels table.
 		 */
-		const isPaymentRelatedError = labelStatusUpdateErrors.some( ( error ) =>
+		const isPaymentRelatedError = errors.some( ( error ) =>
 			error.startsWith( 'Payment failed -' )
 		);
 
@@ -62,7 +72,7 @@ export const PurchaseErrorNotice = withBoundary(
 		if ( nextDesign ) {
 			return (
 				<Notice status="error" isDismissible={ false }>
-					{ labelStatusUpdateErrors.map( ( error, index ) => (
+					{ errors.map( ( error, index ) => (
 						<p key={ index }>{ error }</p>
 					) ) }
 					{ isPaymentRelatedError && (
@@ -95,7 +105,7 @@ export const PurchaseErrorNotice = withBoundary(
 				</Heading>
 				<Spacer margin="7" />
 				<Notice status="error" isDismissible={ false }>
-					{ labelStatusUpdateErrors.map( ( error, index ) => (
+					{ errors.map( ( error, index ) => (
 						<p key={ index }>{ error }</p>
 					) ) }
 

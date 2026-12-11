@@ -52,14 +52,14 @@ class WC_REST_Connect_Shipping_Label_Print_Controller extends WC_REST_Connect_Ba
 
 		if ( isset( $raw_params['json'] ) && $raw_params['json'] ) {
 			return array(
-				'mimeType'   => $raw_response['headers']['content-type'],
+				'mimeType'   => 'application/pdf',
 				'b64Content' => base64_encode( $raw_response['body'] ),
 				'success'    => true,
 			);
 		} else {
 			// WP REST is designed to handle responses as JSON, so if we wish to output the PDF as a raw response,
 			// then we have to handle how we serve the response ourselves.
-			header( 'content-type: ' . $raw_response['headers']['content-type'] );
+			header( 'Content-Type: application/pdf' );
 			echo $raw_response['body']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			die();
 		}

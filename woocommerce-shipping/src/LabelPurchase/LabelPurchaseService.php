@@ -577,8 +577,23 @@ class LabelPurchaseService {
 			// Defensive: a malformed payload could send non-array `packages`/`shipment_options`,
 			// which would TypeError inside array_column / prepare_packages_for_purchase. Coerce
 			// so the batch keeps going for valid shipments rather than 500ing the whole request.
-			$packages         = isset( $shipment['packages'] ) && is_array( $shipment['packages'] ) ? $shipment['packages'] : array();
-			$service_names    = array_column( $packages, 'service_name' );
+			$packages      = isset( $shipment['packages'] ) && is_array( $shipment['packages'] ) ? $shipment['packages'] : array();
+			$service_names = array_column( $packages, 'service_name' );
+
+			// The order page finds a label by its shipment number and counts fulfilled items
+			// from its products. An order in a batch has one fulfilment, so the number is 0.
+			$product_ids = array();
+			foreach ( $fulfillment->get_items() as $fulfillment_item ) {
+				$item = \WC_Order_Factory::get_order_item( $fulfillment_item['item_id'] );
+				if ( $item instanceof \WC_Order_Item_Product ) {
+					$product_ids[] = $item->get_variation_id() ? $item->get_variation_id() : $item->get_product_id();
+				}
+			}
+			foreach ( $packages as $index => $package ) {
+				$packages[ $index ]['id']       = '0';
+				$packages[ $index ]['products'] = $product_ids;
+			}
+
 			$request_packages = $this->prepare_packages_for_purchase( $packages );
 			$shipment_options = isset( $shipment['shipment_options'] ) && is_array( $shipment['shipment_options'] ) ? $shipment['shipment_options'] : array();
 			$is_return        = ! empty( $shipment['is_return'] );
@@ -1289,11 +1304,37 @@ class LabelPurchaseService {
 			$shipments = $order->get_meta( self::ORDER_SHIPMENTS );
 			if ( empty( $shipments ) ) {
 				$shipments    = array();
-				$shipments[0] = ShipmentsService::build_shipment_from_order_items( $order );
+				$shipments[0] = $this->build_shipment_left_to_ship( $order );
 				$order->update_meta_data( self::ORDER_SHIPMENTS, $shipments );
 				$order->save();
 			}
 		}
+	}
+
+	/**
+	 * Build the first shipment from the units left to ship: refunded units are left out.
+	 *
+	 * When nothing is left to ship, it holds every unit, as before. A label bought then comes
+	 * from a screen that listed every unit, such as one opened before the refund, so an empty
+	 * shipment would hide the units the label covers.
+	 *
+	 * @param \WC_Order $order The order.
+	 * @return array Shipment items, as ShipmentsService::build_shipment_from_order_items() returns them.
+	 */
+	private function build_shipment_left_to_ship( \WC_Order $order ): array {
+		$shipment = array();
+		$refunded = Utils::get_refunded_quantities( $order );
+		foreach ( ShipmentsService::build_shipment_from_order_items( $order ) as $shipment_item ) {
+			$item     = $order->get_item( $shipment_item['id'] );
+			$quantity = $item->get_quantity() - ( $refunded[ $shipment_item['id'] ] ?? 0 );
+			if ( $quantity <= 0 ) {
+				continue;
+			}
+			// Like the builder, a single unit has no sub-items.
+			$shipment_item['subItems'] = $quantity > 1 ? array_slice( $shipment_item['subItems'], 0, $quantity ) : array();
+			$shipment[]                = $shipment_item;
+		}
+		return empty( $shipment ) ? ShipmentsService::build_shipment_from_order_items( $order ) : $shipment;
 	}
 
 	/**
@@ -1327,19 +1368,6 @@ class LabelPurchaseService {
 			return $response;
 		}
 
-		// Check if response has the expected format.
-		if ( ! is_array( $response ) ) {
-			return new WP_Error( 'invalid_pdf_response', __( 'Invalid PDF response format', 'woocommerce-shipping' ) );
-		}
-
-		// Extract the body from the response.
-		$pdf_data = wp_remote_retrieve_body( $response );
-
-		// Check if body contains PDF data.
-		if ( empty( $pdf_data ) || substr( $pdf_data, 0, 4 ) !== '%PDF' ) {
-			return new WP_Error( 'invalid_pdf_data', __( 'Response does not contain valid PDF data', 'woocommerce-shipping' ) );
-		}
-
 		// Create temporary file.
 		$upload_dir = wp_upload_dir();
 		$temp_dir   = trailingslashit( $upload_dir['basedir'] ) . 'wcshipping_temp/';
@@ -1354,7 +1382,7 @@ class LabelPurchaseService {
 		$filepath = $temp_dir . $filename;
 
 		// Save PDF to temporary file.
-		$result = file_put_contents( $filepath, $pdf_data );
+		$result = file_put_contents( $filepath, wp_remote_retrieve_body( $response ) );
 
 		if ( false === $result ) {
 			return new WP_Error( 'pdf_save_error', __( 'Failed to save PDF file', 'woocommerce-shipping' ) );

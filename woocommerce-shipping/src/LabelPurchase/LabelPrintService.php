@@ -436,18 +436,6 @@ class LabelPrintService {
 				return $raw_response;
 			}
 
-			if ( empty( $raw_response['body'] ) ) {
-				$this->logger->log( 'PDF generation returned empty body', __CLASS__ );
-				return new WP_Error(
-					500,
-					__( 'PDF generation failed', 'woocommerce-shipping' ),
-					array(
-						'success' => false,
-						'message' => __( 'PDF generation returned empty response', 'woocommerce-shipping' ),
-					)
-				);
-			}
-
 			return array(
 				'success'    => true,
 				'b64Content' => base64_encode( $raw_response['body'] ),

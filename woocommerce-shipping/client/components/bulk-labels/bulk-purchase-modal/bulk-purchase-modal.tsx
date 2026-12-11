@@ -25,19 +25,20 @@ import type {
 	BulkPurchaseOrder,
 	ManualPackageSelections,
 	ManualServiceSelections,
+	OrderRate,
 	PurchasableBulkPurchaseOrder,
 	RateRequestOrder,
 } from 'data/bulk-labels';
 import { getDateTS, toUTCMidnightISOString } from 'utils/date';
 import { CarrierIcon } from 'components/carrier-icon';
-import { AddressGroupingSuggestion, NeedsFixNotice } from './banners';
+import { NeedsFixNotice } from './banners';
 import { Toolbar, type ApplyOption, type FilterMode } from './toolbar';
 import { ApplyDropdown } from './apply-dropdown';
 import { Sidebar } from './sidebar';
 import type { BulkPurchaseModalProps } from './types';
 import {
 	AUTO_PACKAGE_VALUE,
-	MANUAL_PACKAGE_VALUE,
+	MANUAL_SELECTION_VALUE,
 	formatLocality,
 	getOrderEditUrl,
 	toBulkRequestPackage,
@@ -53,8 +54,23 @@ export const BulkPurchaseModal = ( {
 	onCreateLabels,
 }: BulkPurchaseModalProps ) => {
 	const [ filter, setFilter ] = useState< FilterMode >( 'all' );
-	const [ manualSelections, setManualSelections ] =
+	const [ manualPkgSelections, setManualPkgSelections ] =
 		useState< ManualPackageSelections >( {} );
+	const [ bulkPkgSelection, setBulkPkgSelection ] =
+		useState< AssignablePackage | null >( null );
+	// A package picked in a row wins over the apply-to-all package.
+	const pkgSelections = useMemo< ManualPackageSelections >(
+		() =>
+			bulkPkgSelection
+				? Object.fromEntries(
+						orderIds.map( ( orderId ) => [
+							orderId,
+							manualPkgSelections[ orderId ] ?? bulkPkgSelection,
+						] )
+				  )
+				: manualPkgSelections,
+		[ bulkPkgSelection, manualPkgSelections, orderIds ]
+	);
 	const [ selectedShipDate, setSelectedShipDate ] = useState< Date >();
 	const [ signatureOption, setSignatureOption ] =
 		useState< BulkPurchaseOptions[ 'signature' ] >( 'no' );
@@ -74,15 +90,17 @@ export const BulkPurchaseModal = ( {
 	);
 	const [ , refreshShipDate ] = useReducer( ( n: number ) => n + 1, 0 );
 
-	const { isResolving, error, records, orders, grouping } =
-		useBulkPurchaseOrders( orderIds, manualSelections );
+	const { isResolving, error, records, orders } = useBulkPurchaseOrders(
+		orderIds,
+		pkgSelections
+	);
 
 	const { packages: assignablePackages, isResolving: isPackagesResolving } =
 		useAssignablePackages( orderIds.length > 0 );
 
 	const handleSelectPackage = useCallback(
 		( orderId: number, pkg: AssignablePackage | null ) => {
-			setManualSelections( ( prev ) => {
+			setManualPkgSelections( ( prev ) => {
 				if ( ! pkg ) {
 					if ( ! ( orderId in prev ) ) {
 						return prev;
@@ -97,59 +115,30 @@ export const BulkPurchaseModal = ( {
 		[]
 	);
 
-	// "Apply to all" package control. Selecting a package broadcasts it to
-	// every order; "Automatic package selection" clears all overrides so
-	// each row falls back to the box-packer suggestion.
 	const handleApplyPackageToAll = useCallback(
 		( value: string ) => {
-			if ( value === MANUAL_PACKAGE_VALUE ) {
-				// Display-only state — there's nothing to apply.
-				return;
-			}
 			if ( value === AUTO_PACKAGE_VALUE ) {
-				setManualSelections( {} );
-				return;
+				// The automatic option also resets the packages picked
+				// in rows.
+				setManualPkgSelections( {} );
 			}
-			const pkg = assignablePackages.find( ( p ) => p.key === value );
-			if ( ! pkg ) {
-				return;
-			}
-			setManualSelections( () => {
-				const next: ManualPackageSelections = {};
-				orders.forEach( ( order ) => {
-					next[ order.order_id ] = pkg;
-				} );
-				return next;
-			} );
+			setBulkPkgSelection(
+				assignablePackages.find( ( p ) => p.key === value ) ?? null
+			);
 		},
-		[ assignablePackages, orders ]
+		[ assignablePackages ]
 	);
 
-	// Derive the apply-to-all selection + option list from the per-order
-	// state so the toolbar control and the row dropdowns stay in lockstep.
 	const { packageApplyValue, packageApplyOptions } = useMemo( () => {
-		const manualForOrders = orders.filter(
-			( order ) => manualSelections[ order.order_id ]
+		// A row with its own package differs from the apply-to-all value.
+		const hasRowPackage = orderIds.some(
+			( orderId ) =>
+				manualPkgSelections[ orderId ] &&
+				manualPkgSelections[ orderId ].key !== bulkPkgSelection?.key
 		);
-		const hasAnyManual = manualForOrders.length > 0;
-		const allManual =
-			orders.length > 0 && manualForOrders.length === orders.length;
-		const uniqueKeys = new Set(
-			manualForOrders.map(
-				( order ) => manualSelections[ order.order_id ].key
-			)
-		);
-		const uniformKey =
-			allManual && uniqueKeys.size === 1 ? [ ...uniqueKeys ][ 0 ] : null;
-
-		let value: string;
-		if ( ! hasAnyManual ) {
-			value = AUTO_PACKAGE_VALUE;
-		} else if ( uniformKey ) {
-			value = uniformKey;
-		} else {
-			value = MANUAL_PACKAGE_VALUE;
-		}
+		const value = hasRowPackage
+			? MANUAL_SELECTION_VALUE
+			: bulkPkgSelection?.key ?? AUTO_PACKAGE_VALUE;
 
 		const options: ApplyOption[] = [
 			{
@@ -159,19 +148,6 @@ export const BulkPurchaseModal = ( {
 				),
 				value: AUTO_PACKAGE_VALUE,
 			},
-			// Only offer "Customized manually" when that's actually the
-			// current state — it's a status reflection, not a real choice.
-			...( value === MANUAL_PACKAGE_VALUE
-				? [
-						{
-							label: __(
-								'Customized manually',
-								'woocommerce-shipping'
-							),
-							value: MANUAL_PACKAGE_VALUE,
-						},
-				  ]
-				: [] ),
 			...assignablePackages.map( ( pkg ) => ( {
 				label: pkg.dimensions
 					? sprintf(
@@ -183,14 +159,33 @@ export const BulkPurchaseModal = ( {
 					: pkg.name,
 				value: pkg.key,
 			} ) ),
+			// Only offer "Customized manually" when that's actually the
+			// current state — it's a status reflection, not a real choice.
+			...( value === MANUAL_SELECTION_VALUE
+				? [
+						{
+							label: __(
+								'Customized manually',
+								'woocommerce-shipping'
+							),
+							value: MANUAL_SELECTION_VALUE,
+							disabled: true,
+						},
+				  ]
+				: [] ),
 		];
 
 		return { packageApplyValue: value, packageApplyOptions: options };
-	}, [ orders, manualSelections, assignablePackages ] );
+	}, [
+		orderIds,
+		manualPkgSelections,
+		bulkPkgSelection,
+		assignablePackages,
+	] );
 
 	// --- Per-order rates ---------------------------------------------------
 
-	const [ serviceApplyMode, setServiceApplyMode ] =
+	const [ bulkServiceSelection, setBulkServiceSelection ] =
 		useState< string >( SERVICE_CHEAPEST );
 	const [ manualServiceSelections, setManualServiceSelections ] =
 		useState< ManualServiceSelections >( {} );
@@ -301,7 +296,8 @@ export const BulkPurchaseModal = ( {
 		isOriginResolving || isPackagesResolving || resolvingRateIds.size > 0;
 
 	// The rate each row defaults to, given the apply-to-all strategy and
-	// any per-row manual override.
+	// any per-row manual override. A manual override whose service is no
+	// longer quoted yields no rate, so the row reads "Needs fix".
 	const selectedRateByOrder = useMemo( () => {
 		const map: Record<
 			number,
@@ -310,12 +306,12 @@ export const BulkPurchaseModal = ( {
 		orders.forEach( ( order ) => {
 			map[ order.order_id ] = resolveSelectedRate(
 				rates[ order.order_id ] ?? [],
-				serviceApplyMode,
+				bulkServiceSelection,
 				manualServiceSelections[ order.order_id ]
 			);
 		} );
 		return map;
-	}, [ orders, rates, serviceApplyMode, manualServiceSelections ] );
+	}, [ orders, rates, bulkServiceSelection, manualServiceSelections ] );
 
 	// Readiness must reflect rates too: a row with no selectable rate
 	// (a definitive empty/error result, or a global origin/rate request
@@ -437,18 +433,16 @@ export const BulkPurchaseModal = ( {
 	}, [ purchasableOrders ] );
 
 	const handleSelectRate = useCallback(
-		( orderId: number, rateId: string ) => {
-			setManualServiceSelections( ( prev ) => {
-				if ( ! rateId ) {
-					if ( ! ( orderId in prev ) ) {
-						return prev;
-					}
-					const next = { ...prev };
-					delete next[ orderId ];
-					return next;
-				}
-				return { ...prev, [ orderId ]: rateId };
-			} );
+		( orderId: number, rate: OrderRate ) => {
+			// The rate id changes with every quote, so keep the
+			// carrier and the service.
+			setManualServiceSelections( ( prev ) => ( {
+				...prev,
+				[ orderId ]: {
+					carrierId: rate.carrierId,
+					serviceId: rate.serviceId,
+				},
+			} ) );
 		},
 		[]
 	);
@@ -456,11 +450,23 @@ export const BulkPurchaseModal = ( {
 	// Changing the service strategy re-applies it to every order, so drop
 	// the per-row overrides.
 	const handleApplyServiceToAll = useCallback( ( value: string ) => {
-		setServiceApplyMode( value );
+		setBulkServiceSelection( value );
 		setManualServiceSelections( {} );
 	}, [] );
 
-	const serviceApplyOptions = useMemo( () => buildServiceApplyOptions(), [] );
+	const hasRowService = Object.keys( manualServiceSelections ).length > 0;
+	const serviceApplyOptions = useMemo< ApplyOption[] >( () => {
+		const options = buildServiceApplyOptions();
+		if ( hasRowService ) {
+			// Only offered while a row has its own service.
+			options.push( {
+				label: __( 'Customized manually', 'woocommerce-shipping' ),
+				value: MANUAL_SELECTION_VALUE,
+				disabled: true,
+			} );
+		}
+		return options;
+	}, [ hasRowService ] );
 
 	const isLoading = isResolving;
 	const hasData = ! isLoading && records.length > 0;
@@ -710,16 +716,38 @@ export const BulkPurchaseModal = ( {
 						);
 					}
 
-					return (
+					// The service picked for this row is not in the new
+					// rates. The row keeps the dropdown so the merchant
+					// can pick another service.
+					const isManualServiceUnavailable =
+						! selectedRate &&
+						Boolean( manualServiceSelections[ item.order_id ] );
+					const unavailableNoteId = `bulk-purchase-modal-service-note-${ item.order_id }`;
+
+					const serviceDropdown = (
 						<ApplyDropdown
+							describedBy={
+								isManualServiceUnavailable
+									? unavailableNoteId
+									: undefined
+							}
 							ariaLabel={ __(
 								'Service',
 								'woocommerce-shipping'
 							) }
 							value={ selectedRate?.rateId ?? '' }
-							onSelect={ ( value ) =>
-								handleSelectRate( item.order_id, value )
-							}
+							placeholder={ __(
+								'Select a service…',
+								'woocommerce-shipping'
+							) }
+							onSelect={ ( value ) => {
+								const rate = orderRates.find(
+									( r ) => r.rateId === value
+								);
+								if ( rate ) {
+									handleSelectRate( item.order_id, rate );
+								}
+							} }
 							options={ orderRates.map( ( rate ) => ( {
 								label: rate.deliveryDays
 									? sprintf(
@@ -750,6 +778,26 @@ export const BulkPurchaseModal = ( {
 								),
 							} ) ) }
 						/>
+					);
+
+					if ( ! isManualServiceUnavailable ) {
+						return serviceDropdown;
+					}
+
+					return (
+						<div className="bulk-purchase-modal__service-unavailable">
+							{ serviceDropdown }
+							<span
+								id={ unavailableNoteId }
+								className="bulk-purchase-modal__note bulk-purchase-modal__note--warning"
+							>
+								<Icon icon={ caution } size={ 16 } />
+								{ __(
+									'Selected service not available',
+									'woocommerce-shipping'
+								) }
+							</span>
+						</div>
 					);
 				},
 			},
@@ -830,6 +878,7 @@ export const BulkPurchaseModal = ( {
 			rateErrors,
 			resolvingRateIds,
 			selectedRateByOrder,
+			manualServiceSelections,
 			handleSelectRate,
 			effectiveStatusById,
 		]
@@ -952,16 +1001,6 @@ export const BulkPurchaseModal = ( {
 							</Notice>
 						) }
 
-						{ grouping && (
-							<AddressGroupingSuggestion
-								customerName={ grouping.customerName }
-								cityState={ grouping.cityState }
-								orderIds={ grouping.orderIds }
-								// Placeholder savings. Real grouping discount lands with WOOSHIP-2133.
-								savings={ 8.1 }
-							/>
-						) }
-
 						<NeedsFixNotice
 							needsFixCount={ readinessCounts.needsFixCount }
 							readyCount={ readinessCounts.readyCount }
@@ -979,7 +1018,11 @@ export const BulkPurchaseModal = ( {
 							packageApplyValue={ packageApplyValue }
 							onPackageApply={ handleApplyPackageToAll }
 							serviceApplyOptions={ serviceApplyOptions }
-							serviceApplyValue={ serviceApplyMode }
+							serviceApplyValue={
+								hasRowService
+									? MANUAL_SELECTION_VALUE
+									: bulkServiceSelection
+							}
 							onServiceApply={ handleApplyServiceToAll }
 							shipDate={ effectiveShipDate }
 							onShipDateChange={ setSelectedShipDate }

@@ -29,6 +29,35 @@ interface AddressSuggestionProps {
 	surfaceArea?: string;
 }
 
+const normalizeCity = ( city?: string ) =>
+	( city ?? '' ).trim().replace( /\s+/g, ' ' ).toLowerCase();
+
+const normalizePostcode = ( postcode?: string ) =>
+	( postcode ?? '' ).replace( /[^a-z0-9]/gi, '' ).toLowerCase();
+
+/**
+ * Whether the suggested address moves the destination to a different city or postcode.
+ * Carriers such as USPS route by postcode and print the city that matches it, so keeping
+ * an entered address that disagrees with its own postcode can put a different city on the label.
+ * A suggested postcode that only extends the entered one (e.g. ZIP+4) is not a mismatch.
+ */
+export const hasCityOrPostcodeMismatch = (
+	original: OriginAddress | Destination,
+	normalized?: OriginAddress | Destination
+) => {
+	if ( ! normalized ) {
+		return false;
+	}
+
+	const originalPostcode = normalizePostcode( original.postcode );
+	const normalizedPostcode = normalizePostcode( normalized.postcode );
+
+	return (
+		normalizeCity( original.city ) !== normalizeCity( normalized.city ) ||
+		! normalizedPostcode.startsWith( originalPostcode )
+	);
+};
+
 export const AddressSuggestion = withBoundary(
 	( {
 		warnings,
@@ -211,6 +240,17 @@ export const AddressSuggestion = withBoundary(
 					</Notice>
 				) }
 				<p>{ notice }</p>
+				{ hasCityOrPostcodeMismatch(
+					originalAddress,
+					normalizedAddress
+				) && (
+					<Notice status="warning" isDismissible={ false }>
+						{ __(
+							'The city or postcode you entered does not match the suggested address. Carriers deliver by postcode and may replace the city on the label with the one that matches your postcode, which can send the package to the wrong place. Use the suggested address unless you are sure yours is correct.',
+							'woocommerce-shipping'
+						) }
+					</Notice>
+				) }
 				{ !! warnings &&
 					warnings.length > 0 &&
 					warnings.map( ( { code, message } ) => (

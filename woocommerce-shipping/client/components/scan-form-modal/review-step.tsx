@@ -12,12 +12,14 @@ interface ReviewStepProps {
 	reviewResult: ReviewResult;
 	getLabelInfo: ( labelId: number ) => ScanFormLabel | null;
 	mixedBatchNotice: string | null;
+	mixedProviderGroups: number[][];
 }
 
 export const ReviewStep = ( {
 	reviewResult,
 	getLabelInfo,
 	mixedBatchNotice,
+	mixedProviderGroups,
 }: ReviewStepProps ) => {
 	/**
 	 * Render review list item
@@ -47,6 +49,10 @@ export const ReviewStep = ( {
 		[ getLabelInfo ]
 	);
 
+	// A mixed-provider batch can't be created, so don't say how many forms it would make.
+	const batchNotice =
+		mixedProviderGroups.length > 0 ? null : mixedBatchNotice;
+
 	return (
 		<>
 			<p className="scan-form-modal__step-description">
@@ -56,14 +62,46 @@ export const ReviewStep = ( {
 				) }
 			</p>
 
+			{ /* Blocking notice: labels from more than one label provider */ }
+			{ mixedProviderGroups.length > 0 && (
+				<div className="scan-form-modal__review-section">
+					<Notice status="error" isDismissible={ false }>
+						{ __(
+							'Your selected labels were bought through different USPS label services, so they can’t go on one SCAN Form. Go back and select only the labels in one group below, then create a separate SCAN Form for each group.',
+							'woocommerce-shipping'
+						) }
+					</Notice>
+					{ mixedProviderGroups.map( ( group, index ) => (
+						<div key={ index }>
+							<p>
+								{ sprintf(
+									/* translators: %1$d is the group number, %2$d is the number of labels in it */
+									_n(
+										'Group %1$d: %2$d label',
+										'Group %1$d: %2$d labels',
+										group.length,
+										'woocommerce-shipping'
+									),
+									index + 1,
+									group.length
+								) }
+							</p>
+							<ul className="scan-form-modal__review-list">
+								{ group.map( renderReviewListItem ) }
+							</ul>
+						</div>
+					) ) }
+				</div>
+			) }
+
 			{ /* Info notice: mixed batch and/or excluded labels */ }
-			{ ( ( mixedBatchNotice ?? false ) ||
+			{ ( ( batchNotice ?? false ) ||
 				Object.values( reviewResult.excluded_labels ).some(
 					( ids ) => ids && ids.length > 0
 				) ) && (
 				<div className="scan-form-modal__review-section">
 					<Notice status="info" isDismissible={ false }>
-						{ mixedBatchNotice && <p>{ mixedBatchNotice }</p> }
+						{ batchNotice && <p>{ batchNotice }</p> }
 						{ Object.entries( reviewResult.excluded_labels ).map(
 							( [ reason, labelIds ] ) =>
 								labelIds && labelIds.length > 0 ? (
@@ -90,26 +128,29 @@ export const ReviewStep = ( {
 				</div>
 			) }
 
-			{ /* Eligible Labels */ }
-			{ reviewResult.eligible.length > 0 && (
-				<div className="scan-form-modal__review-section">
-					<Notice status="success" isDismissible={ false }>
-						{ sprintf(
-							/* translators: %d is number of eligible labels */
-							_n(
-								'%d label is eligible for SCAN Form creation.',
-								'%d labels are eligible for SCAN Form creation.',
-								reviewResult.eligible.length,
-								'woocommerce-shipping'
-							),
-							reviewResult.eligible.length
-						) }
-					</Notice>
-					<ul className="scan-form-modal__review-list">
-						{ reviewResult.eligible.map( renderReviewListItem ) }
-					</ul>
-				</div>
-			) }
+			{ /* Eligible Labels; a mixed batch lists them per group above instead */ }
+			{ reviewResult.eligible.length > 0 &&
+				mixedProviderGroups.length === 0 && (
+					<div className="scan-form-modal__review-section">
+						<Notice status="success" isDismissible={ false }>
+							{ sprintf(
+								/* translators: %d is number of eligible labels */
+								_n(
+									'%d label is eligible for SCAN Form creation.',
+									'%d labels are eligible for SCAN Form creation.',
+									reviewResult.eligible.length,
+									'woocommerce-shipping'
+								),
+								reviewResult.eligible.length
+							) }
+						</Notice>
+						<ul className="scan-form-modal__review-list">
+							{ reviewResult.eligible.map(
+								renderReviewListItem
+							) }
+						</ul>
+					</div>
+				) }
 
 			{ /* Already Scanned Labels */ }
 			{ reviewResult.already_scanned.length > 0 && (

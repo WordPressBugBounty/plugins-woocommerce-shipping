@@ -58,6 +58,14 @@ final class ConnectServerErrorCodes {
 	public const MISSING_EU_PRODUCT_IDS = 'missing_eu_product_ids';
 
 	/**
+	 * A customs item on an EU import has an identifier containing `[ ] ; =` or
+	 * a control character, which USPS rejects only after payment. Raised by the
+	 * same purchase pre-flight as MISSING_EU_PRODUCT_IDS, so it is a 403 from
+	 * the same two endpoints; the message names the items to fix.
+	 */
+	public const INVALID_EU_PRODUCT_IDS = 'invalid_eu_product_ids';
+
+	/**
 	 * The carrier could not process a label void, typically because its
 	 * payment system was unavailable. Returned as a 503 by
 	 * `POST /shipping/label/{id}/refund`; no refund record is kept, so the
@@ -89,6 +97,7 @@ final class ConnectServerErrorCodes {
 		self::MISSING_UPSDAP_TOS_ACCEPTANCE,
 		self::ORIGIN_ADDRESS_LIMIT_REACHED,
 		self::MISSING_EU_PRODUCT_IDS,
+		self::INVALID_EU_PRODUCT_IDS,
 		self::CARRIER_REFUND_UNAVAILABLE,
 		self::CARRIER_REFUND_REJECTED,
 	);
@@ -120,6 +129,7 @@ final class ConnectServerErrorCodes {
 			'MISSING_UPSDAP_TOS_ACCEPTANCE' => self::MISSING_UPSDAP_TOS_ACCEPTANCE,
 			'ORIGIN_ADDRESS_LIMIT_REACHED'  => self::ORIGIN_ADDRESS_LIMIT_REACHED,
 			'MISSING_EU_PRODUCT_IDS'        => self::MISSING_EU_PRODUCT_IDS,
+			'INVALID_EU_PRODUCT_IDS'        => self::INVALID_EU_PRODUCT_IDS,
 			'CARRIER_REFUND_UNAVAILABLE'    => self::CARRIER_REFUND_UNAVAILABLE,
 			'CARRIER_REFUND_REJECTED'       => self::CARRIER_REFUND_REJECTED,
 		);

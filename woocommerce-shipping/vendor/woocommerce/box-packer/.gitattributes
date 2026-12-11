@@ -1,0 +1,19 @@
+# Keep development-only files out of the dist archive.
+#
+# Consumers install this library as a dependency, so everything below is dead
+# weight inside their release zips. Do not rely on each consuming plugin's
+# `archive.exclude` list to strip it — one of them (woocommerce-shipping) has
+# no exclude list at all and copies the whole vendor directory into its zip.
+#
+# CI is unaffected: it checks the repository out with git, not from an archive.
+
+/.github            export-ignore
+/tests              export-ignore
+/tools              export-ignore
+/patches            export-ignore
+/phpunit.xml.dist   export-ignore
+/scoper.inc.php     export-ignore
+/package.json       export-ignore
+/package-lock.json  export-ignore
+/.gitignore         export-ignore
+/.gitattributes     export-ignore

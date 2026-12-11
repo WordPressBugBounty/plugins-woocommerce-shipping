@@ -163,7 +163,7 @@ class WC_Connect_Jetpack {
 
 		// Register the site to wp.com.
 		if ( ! $connection_manager->is_connected() ) {
-			$result = $connection_manager->try_registration();
+			$result = $connection_manager->try_registration( true, true );
 			if ( is_wp_error( $result ) ) {
 				/**
 				 * Fire when the site is about to be connected to WP.com.

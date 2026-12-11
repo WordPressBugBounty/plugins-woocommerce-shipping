@@ -11,7 +11,7 @@
 import { __ } from '@wordpress/i18n';
 import { SERVICE_CHEAPEST, SERVICE_FASTEST } from './types';
 import type { ApplyOption } from 'components/bulk-labels/bulk-purchase-modal/toolbar';
-import type { OrderRate } from './types';
+import type { ManualServiceSelection, OrderRate } from './types';
 
 /** Named strategies offered by the Service "Apply to all" control. */
 export const NAMED_SERVICE_STRATEGIES = [
@@ -63,23 +63,30 @@ const matchesNamed = ( rate: OrderRate, strategy: string ): boolean => {
 };
 
 /**
- * The rate a given order should select. `manualRateId` (a row-level
- * override) wins when it still exists in the order's rates.
+ * The rate a given order should select. `manual` (a row-level override)
+ * wins, and resolves to the current rate of the picked service. `rates`
+ * holds one rate per service for the current signature option, so the
+ * match follows a signature change. When the service is gone the result
+ * is `null`: the order must not fall back to a service the merchant did
+ * not pick.
  */
 export const resolveSelectedRate = (
 	rates: OrderRate[],
 	mode: string,
-	manualRateId?: string
+	manual?: ManualServiceSelection
 ): OrderRate | null => {
 	if ( rates.length === 0 ) {
 		return null;
 	}
 
-	if ( manualRateId ) {
-		const manual = rates.find( ( r ) => r.rateId === manualRateId );
-		if ( manual ) {
-			return manual;
-		}
+	if ( manual ) {
+		return (
+			rates.find(
+				( r ) =>
+					r.carrierId === manual.carrierId &&
+					r.serviceId === manual.serviceId
+			) ?? null
+		);
 	}
 
 	if ( mode === SERVICE_FASTEST ) {

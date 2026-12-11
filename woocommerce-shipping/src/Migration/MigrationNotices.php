@@ -7,6 +7,8 @@
 
 namespace Automattic\WCShipping\Migration;
 
+use Automattic\WCShipping\Utils;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -35,6 +37,10 @@ class MigrationNotices {
 	 * Output migration notices.
 	 */
 	public static function output_migration_notices(): void {
+		if ( ! current_user_can( 'manage_woocommerce' ) || ! Utils::is_shipping_admin_screen() ) {
+			return;
+		}
+
 		// Only show notices if we have traces that WCS&T used to be activated on the website.
 		if ( ! get_option( 'wc_connect_options', false ) ) {
 			return;
@@ -243,6 +249,9 @@ class MigrationNotices {
 
 	public static function dismiss_migration_completed_notice() {
 		check_ajax_referer( 'wcshipping_migration_completed_dismiss_notice', 'nonce' );
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_die( -1, 403 );
+		}
 		if ( isset( $_POST['notice'] ) && 'wcshipping_migration_installed_message' === $_POST['notice'] ) {
 			update_option( 'wcshipping_installation_completed_shown', true );
 		} elseif ( isset( $_POST['notice'] ) && 'wcshipping_migration_completed_message' === $_POST['notice'] ) {

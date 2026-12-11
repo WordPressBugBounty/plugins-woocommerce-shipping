@@ -1,16 +1,11 @@
 import { useEffect, useMemo, useState } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import { addQueryArgs } from '@wordpress/url';
-import {
-	buildBatchSummary,
-	buildBulkPurchaseOrders,
-	findLargestAddressGroup,
-} from './display';
+import { buildBatchSummary, buildBulkPurchaseOrders } from './display';
 import { ORDERS_SHIPPING_CONTEXT_ENTITY } from './constants';
 import { toError } from './store';
 import { useAutoAssignedPackages } from './use-auto-assigned-packages';
 import type {
-	AddressGrouping,
 	BatchSummary,
 	BulkPurchaseOrder,
 	ManualPackageSelections,
@@ -25,7 +20,6 @@ interface UseBulkPurchaseOrdersResult {
 	records: OrderShippingContextRecord[];
 	orders: BulkPurchaseOrder[];
 	summary: BatchSummary;
-	grouping: AddressGrouping | null;
 }
 
 const EMPTY_RECORDS: OrderShippingContextRecord[] = [];
@@ -126,10 +120,6 @@ export const useBulkPurchaseOrders = (
 		[ usableRecords, autoAssignedPackages, manualSelections ]
 	);
 	const summary = useMemo( () => buildBatchSummary( orders ), [ orders ] );
-	const grouping = useMemo(
-		() => findLargestAddressGroup( usableRecords ),
-		[ usableRecords ]
-	);
 
 	return {
 		// Hold the modal in its loading state until both the shipping-context
@@ -146,6 +136,5 @@ export const useBulkPurchaseOrders = (
 		records: safeRecords,
 		orders,
 		summary,
-		grouping,
 	};
 };

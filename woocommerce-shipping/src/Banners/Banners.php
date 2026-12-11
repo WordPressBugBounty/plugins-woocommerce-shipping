@@ -77,41 +77,23 @@ class Banners {
 	 * @return bool
 	 */
 	protected function should_display_feature_banner_on_screen( $screen ) {
-		// Define target screens for feature banners
+		// Feature banners come from the Connect Server, so they show only on shipping screens.
 		$target_screens = array(
-			// Products management
-			'products_list'      => array(
-				'post_type' => 'product',
-				'base'      => 'edit',
-			),
-			// Orders management
-			'orders_list'        => array(
+			'orders_list' => array(
 				'post_type' => 'shop_order',
 				'base'      => 'edit',
 			),
-			'edit_order'         => array(
+			'edit_order'  => array(
 				'post_type' => 'shop_order',
 				'base'      => 'post',
 			),
-			'orders_hpos'        => array(
+			'orders_hpos' => array(
 				'base' => 'woocommerce_page_wc-orders',
 			),
-			// WooCommerce settings
-			'wc_settings'        => array(
+			// Keeps its original key so filter callbacks that target it by name still work.
+			'wc_settings' => array(
 				'base' => 'woocommerce_page_wc-settings',
-			),
-			// WooCommerce extensions
-			'wc_addons_featured' => array(
-				'base'    => 'woocommerce_page_wc-addons',
-				'section' => 'featured',
-			),
-			'wc_addons_shipping' => array(
-				'base'    => 'woocommerce_page_wc-addons',
-				'section' => 'shipping_methods',
-			),
-			// WordPress plugins page
-			'plugins'            => array(
-				'base' => 'plugins',
+				'tab'  => 'shipping',
 			),
 		);
 
@@ -144,6 +126,15 @@ class Banners {
 		// Check post type
 		if ( isset( $target['post_type'] ) && $screen->post_type !== $target['post_type'] ) {
 			return false;
+		}
+
+		// Check tab parameter
+		if ( isset( $target['tab'] ) ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only match of the ?tab= query arg, used only to decide whether to print an admin notice. Nothing is persisted on this path.
+			$tab = isset( $_GET['tab'] ) ? sanitize_text_field( wp_unslash( $_GET['tab'] ) ) : '';
+			if ( $tab !== $target['tab'] ) {
+				return false;
+			}
 		}
 
 		// Check section parameter

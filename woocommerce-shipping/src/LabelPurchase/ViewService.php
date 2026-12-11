@@ -8,7 +8,9 @@ use WC_Order;
 use WC_Order_Item_Product;
 use Automattic\WCShipping\Connect\WC_Connect_Account_Settings;
 use Automattic\WCShipping\Connect\WC_Connect_Service_Schemas_Store;
+use Automattic\WCShipping\Connect\WC_Connect_Service_Settings_Store;
 use Automattic\WCShipping\Connect\WC_Connect_Utils;
+use Automattic\WCShipping\Shipments\ShipmentsService;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -37,12 +39,23 @@ class ViewService {
 	private $service_schemas_store;
 
 	/**
-	 * @param WC_Connect_Account_Settings      $account_settings
-	 * @param WC_Connect_Service_Schemas_Store $service_schemas_store
+	 * Settings store, used to read the order's labels. Null when not passed.
+	 *
+	 * @var WC_Connect_Service_Settings_Store|null
 	 */
-	function __construct( WC_Connect_Account_Settings $account_settings, WC_Connect_Service_Schemas_Store $service_schemas_store ) {
+	private $settings_store;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param WC_Connect_Account_Settings            $account_settings      Account settings.
+	 * @param WC_Connect_Service_Schemas_Store       $service_schemas_store Service schemas store.
+	 * @param WC_Connect_Service_Settings_Store|null $settings_store        Reads the order's labels the way the label screen does.
+	 */
+	public function __construct( WC_Connect_Account_Settings $account_settings, WC_Connect_Service_Schemas_Store $service_schemas_store, ?WC_Connect_Service_Settings_Store $settings_store = null ) {
 		$this->account_settings      = $account_settings;
 		$this->service_schemas_store = $service_schemas_store;
+		$this->settings_store        = $settings_store;
 	}
 
 	/**
@@ -219,6 +232,10 @@ class ViewService {
 		);
 
 		// Add line items.
+		// In fulfillment API mode the labels live in the fulfillments table; refunds there are separate work.
+		$use_fulfillment_api = Utils::should_use_fulfillment_api();
+		$labelled_quantities = $use_fulfillment_api ? array() : $this->get_labelled_quantities( $order );
+		$refunded_quantities = $use_fulfillment_api ? array() : Utils::get_refunded_quantities( $order );
 		foreach ( $order->get_items() as $item_id => $item ) {
 			/** @var WC_Order_Item_Product $item */
 			$product = $item->get_product();
@@ -231,7 +248,17 @@ class ViewService {
 				continue;
 			}
 
-			$order_data['total_line_items_quantity'] += $item->get_quantity();
+			// Refunded units are not left to ship, unless a purchased label already covers them.
+			$ordered  = $item->get_quantity();
+			$quantity = $use_fulfillment_api ? $ordered : min(
+				$ordered,
+				max( $ordered - ( $refunded_quantities[ $item_id ] ?? 0 ), $labelled_quantities[ $item_id ] ?? 0 )
+			);
+			if ( ! $use_fulfillment_api && $quantity <= 0 ) {
+				continue;
+			}
+
+			$order_data['total_line_items_quantity'] += $quantity;
 			$product_meta                             = array();
 
 			$customs_info = Utils::get_product_customs_data( $product );
@@ -258,7 +285,7 @@ class ViewService {
 				'total'        => wc_format_decimal( $order->get_line_total( $item, false, false ), $decimal_point ),
 				'total_tax'    => wc_format_decimal( $item->get_total_tax(), $decimal_point ),
 				'price'        => wc_format_decimal( $order->get_item_total( $item, false, false ), $decimal_point ),
-				'quantity'     => $item->get_quantity(),
+				'quantity'     => $quantity,
 				'tax_class'    => $item->get_tax_class(),
 				'name'         => wp_kses( $item->get_name(), array() ),
 				'product_id'   => $item->get_variation_id() ? $item->get_variation_id() : $item->get_product_id(),
@@ -327,6 +354,62 @@ class ViewService {
 		return $order_data;
 	}
 
+
+	/**
+	 * Count the units of each line item that are in a shipment with an active label.
+	 *
+	 * A shipment holds its units while its label is purchased and not refunded. This is the
+	 * same rule the label screen uses (hasPurchasedLabel( true, true ) in
+	 * client/components/label-purchase/hooks/labels.ts). Return labels copy the items of the
+	 * shipment they return, so they hold no units of their own.
+	 *
+	 * When the stored data cannot say which units an active label covers, the label keeps
+	 * the full ordered quantities. That is the case for orders labelled before the plugin
+	 * stored shipments at purchase (for a single label, ShipmentsService::get_order_shipments_data()
+	 * then puts every line under that label), and for a label without an id or with an id
+	 * that is not a stored shipment.
+	 *
+	 * @param WC_Order $order The order.
+	 * @return array<int, int> Line item ID => labelled units.
+	 */
+	private function get_labelled_quantities( WC_Order $order ): array {
+		// The settings store also decodes labels stored as a JSON string, the legacy format.
+		$labels        = $this->settings_store
+			? $this->settings_store->get_label_order_meta_data( $order->get_id() )
+			: $order->get_meta( 'wcshipping_labels', true );
+		$active_labels = array_filter(
+			is_array( $labels ) ? $labels : array(),
+			function ( $label ) {
+				return 'PURCHASED' === ( $label['status'] ?? '' ) && empty( $label['refund'] ) && empty( $label['is_return'] );
+			}
+		);
+		$shipments     = $order->get_meta( ShipmentsService::META_KEY, true );
+		$shipments     = is_array( $shipments ) ? $shipments : array();
+		$quantities    = array();
+		$counted       = array();
+
+		foreach ( $active_labels as $label ) {
+			if ( ! isset( $label['id'], $shipments[ $label['id'] ] ) ) {
+				// Never hide the units of a purchased label: keep them all.
+				$quantities = array();
+				foreach ( $order->get_items() as $item_id => $item ) {
+					$quantities[ $item_id ] = $item->get_quantity();
+				}
+				return $quantities;
+			}
+			// Count each shipment once, even if it has more than one active label.
+			if ( isset( $counted[ $label['id'] ] ) ) {
+				continue;
+			}
+			$counted[ $label['id'] ] = true;
+			foreach ( (array) $shipments[ $label['id'] ] as $shipment_item ) {
+				$item_id                = (int) ( $shipment_item['id'] ?? 0 );
+				$quantities[ $item_id ] = ( $quantities[ $item_id ] ?? 0 ) + max( 1, count( $shipment_item['subItems'] ?? array() ) );
+			}
+		}
+
+		return $quantities;
+	}
 
 	/**
 	 * Check whether the given country code is supported for shipping labels.

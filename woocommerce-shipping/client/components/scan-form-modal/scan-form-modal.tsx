@@ -17,7 +17,7 @@ import { OriginSelectionStep } from './origin-selection-step';
 import { LabelSelectionStep } from './label-selection-step';
 import { ReviewStep } from './review-step';
 import { CompletionStep } from './completion-step';
-import { getExclusionNotice } from 'utils/scan-form';
+import { getAllLabelsFailedMessage, getExclusionNotice } from 'utils/scan-form';
 import type { ScanFormModalProps } from 'types';
 import './style.scss';
 
@@ -38,6 +38,7 @@ export const ScanFormModal = ( { onClose }: ScanFormModalProps ) => {
 		processedLabelIds,
 		processedLabelBatches,
 		mixedBatchNotice,
+		mixedProviderGroups,
 		partialFailureMessage,
 		partialFailureLabelIds,
 		failedLabelsError,
@@ -162,9 +163,8 @@ export const ScanFormModal = ( { onClose }: ScanFormModalProps ) => {
 								</strong>
 							</p>
 							<p>
-								{ __(
-									'All selected labels are ineligible for SCAN Form creation. Labels must have EasyPost shipment IDs, shipment dates must be today or later, and must not already be manifested.',
-									'woocommerce-shipping'
+								{ getAllLabelsFailedMessage(
+									failedLabelsError.message
 								) }
 							</p>
 							<Flex gap={ 2 } style={ { marginTop: '12px' } }>
@@ -319,6 +319,7 @@ export const ScanFormModal = ( { onClose }: ScanFormModalProps ) => {
 					reviewResult={ reviewResult }
 					getLabelInfo={ getLabelInfo }
 					mixedBatchNotice={ mixedBatchNotice }
+					mixedProviderGroups={ mixedProviderGroups }
 				/>
 			) }
 
@@ -431,7 +432,8 @@ export const ScanFormModal = ( { onClose }: ScanFormModalProps ) => {
 												!! successMessage ||
 												! reviewResult ||
 												reviewResult.eligible.length ===
-													0
+													0 ||
+												mixedProviderGroups.length > 0
 											}
 										>
 											{ __(

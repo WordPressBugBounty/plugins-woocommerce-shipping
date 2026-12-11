@@ -7,7 +7,7 @@ $baseDir   = dirname($vendorDir);
 
 return array(
 	'AddressUtilsTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Utilities/AddressUtilsTest.php'
 	),
 	'Autoloader' => array(
@@ -23,27 +23,39 @@ return array(
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-autoloader-locator.php'
 	),
 	'Automattic\\Jetpack\\A8c_Mc_Stats' => array(
-		'version' => '4.0.0.0',
+		'version' => '4.1.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-a8c-mc-stats/src/class-a8c-mc-stats.php'
 	),
 	'Automattic\\Jetpack\\Admin_UI\\Admin_Menu' => array(
-		'version' => '0.11.3.0',
+		'version' => '0.16.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-admin-ui/src/class-admin-menu.php'
 	),
+	'Automattic\\Jetpack\\Admin_UI\\Admin_Shell' => array(
+		'version' => '0.16.0.0',
+		'path'    => $vendorDir . '/automattic/jetpack-admin-ui/src/class-admin-shell.php'
+	),
+	'Automattic\\Jetpack\\Admin_UI\\Media_Library' => array(
+		'version' => '0.16.0.0',
+		'path'    => $vendorDir . '/automattic/jetpack-admin-ui/src/class-media-library.php'
+	),
+	'Automattic\\Jetpack\\Admin_UI\\Page_Handles' => array(
+		'version' => '0.16.0.0',
+		'path'    => $vendorDir . '/automattic/jetpack-admin-ui/src/class-page-handles.php'
+	),
 	'Automattic\\Jetpack\\Assets' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.21.0',
 		'path'    => $vendorDir . '/automattic/jetpack-assets/src/class-assets.php'
 	),
 	'Automattic\\Jetpack\\Assets\\Script_Data' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.21.0',
 		'path'    => $vendorDir . '/automattic/jetpack-assets/src/class-script-data.php'
 	),
 	'Automattic\\Jetpack\\Assets\\Semver' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.21.0',
 		'path'    => $vendorDir . '/automattic/jetpack-assets/src/class-semver.php'
 	),
 	'Automattic\\Jetpack\\Assets\\Shared_Stores_Assets' => array(
-		'version' => '5.0.2.0',
+		'version' => '5.0.21.0',
 		'path'    => $vendorDir . '/automattic/jetpack-assets/src/class-shared-stores-assets.php'
 	),
 	'Automattic\\Jetpack\\Autoloader\\AutoloadFileWriter' => array(
@@ -71,1011 +83,1067 @@ return array(
 		'path'    => $vendorDir . '/automattic/jetpack-config/src/class-config.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Abilities\\Connection_Abilities' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/abilities/class-connection-abilities.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Authorize_Json_Api' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-authorize-json-api.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Client' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-client.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Connection_Assets' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-connection-assets.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Connection_Health_Test_Base' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/health/class-connection-health-test-base.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Connection_Health_Tests' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/health/class-connection-health-tests.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Connection_Notice' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-connection-notice.php'
 	),
+	'Automattic\\Jetpack\\Connection\\Debug_Data' => array(
+		'version' => '9.19.0.0',
+		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-debug-data.php'
+	),
 	'Automattic\\Jetpack\\Connection\\Error_Handler' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-error-handler.php'
 	),
 	'Automattic\\Jetpack\\Connection\\External_Storage' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-external-storage.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Initial_State' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-initial-state.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Jetpack_Connector' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/connectors/class-jetpack-connector.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Manager' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-manager.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Manager_Interface' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/interface-manager.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Nonce_Handler' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-nonce-handler.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Package_Version' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-package-version.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Package_Version_Tracker' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-package-version-tracker.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Plugin' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-plugin.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Plugin_Storage' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-plugin-storage.php'
 	),
+	'Automattic\\Jetpack\\Connection\\Protected_Owner' => array(
+		'version' => '9.19.0.0',
+		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-protected-owner.php'
+	),
 	'Automattic\\Jetpack\\Connection\\REST_Connector' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-rest-connector.php'
 	),
 	'Automattic\\Jetpack\\Connection\\REST_Jetpack_AI_JWT' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-rest-jetpack-ai-jwt.php'
 	),
+	'Automattic\\Jetpack\\Connection\\Registration_Failure' => array(
+		'version' => '9.19.0.0',
+		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-registration-failure.php'
+	),
 	'Automattic\\Jetpack\\Connection\\Rest_Authentication' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-rest-authentication.php'
 	),
 	'Automattic\\Jetpack\\Connection\\SSO' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/sso/class-sso.php'
 	),
 	'Automattic\\Jetpack\\Connection\\SSO\\Force_2FA' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/sso/class-force-2fa.php'
 	),
 	'Automattic\\Jetpack\\Connection\\SSO\\Helpers' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/sso/class-helpers.php'
 	),
 	'Automattic\\Jetpack\\Connection\\SSO\\Notices' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/sso/class-notices.php'
 	),
 	'Automattic\\Jetpack\\Connection\\SSO\\User_Admin' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/sso/class-user-admin.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Secrets' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-secrets.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Server_Sandbox' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-server-sandbox.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Site_Health' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-site-health.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Storage_Provider_Interface' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/interface-storage-provider.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Tokens' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-tokens.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Tokens_Locks' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-tokens-locks.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Traits\\WPCOM_REST_API_Proxy_Request' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/traits/trait-wpcom-rest-api-proxy-request.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Urls' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-urls.php'
 	),
 	'Automattic\\Jetpack\\Connection\\User_Account_Status' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-user-account-status.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Users_Connection_Admin' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-users-connection-admin.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Utils' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-utils.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Webhooks' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-webhooks.php'
 	),
 	'Automattic\\Jetpack\\Connection\\Webhooks\\Authorize_Redirect' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/webhooks/class-authorize-redirect.php'
 	),
 	'Automattic\\Jetpack\\Connection\\XMLRPC_Async_Call' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-xmlrpc-async-call.php'
 	),
 	'Automattic\\Jetpack\\Connection\\XMLRPC_Connector' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-xmlrpc-connector.php'
 	),
 	'Automattic\\Jetpack\\Constants' => array(
-		'version' => '4.0.0.0',
+		'version' => '4.0.1.0',
 		'path'    => $vendorDir . '/automattic/jetpack-constants/src/class-constants.php'
 	),
 	'Automattic\\Jetpack\\CookieState' => array(
-		'version' => '7.0.1.0',
+		'version' => '7.1.2.0',
 		'path'    => $vendorDir . '/automattic/jetpack-status/src/class-cookiestate.php'
 	),
 	'Automattic\\Jetpack\\Errors' => array(
-		'version' => '7.0.1.0',
+		'version' => '7.1.2.0',
 		'path'    => $vendorDir . '/automattic/jetpack-status/src/class-errors.php'
 	),
+	'Automattic\\Jetpack\\Feature_Flags\\Feature_Flags' => array(
+		'version' => '0.2.1.0',
+		'path'    => $vendorDir . '/automattic/jetpack-feature-flags/src/class-feature-flags.php'
+	),
+	'Automattic\\Jetpack\\Feature_Policy' => array(
+		'version' => '7.1.2.0',
+		'path'    => $vendorDir . '/automattic/jetpack-status/src/class-feature-policy.php'
+	),
 	'Automattic\\Jetpack\\Files' => array(
-		'version' => '7.0.1.0',
+		'version' => '7.1.2.0',
 		'path'    => $vendorDir . '/automattic/jetpack-status/src/class-files.php'
 	),
 	'Automattic\\Jetpack\\Heartbeat' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-heartbeat.php'
 	),
 	'Automattic\\Jetpack\\IP\\Utils' => array(
-		'version' => '0.6.0.0',
+		'version' => '0.8.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-ip/src/class-utils.php'
 	),
 	'Automattic\\Jetpack\\IdentityCrisis\\Exception' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/identity-crisis/class-exception.php'
 	),
 	'Automattic\\Jetpack\\IdentityCrisis\\REST_Endpoints' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/identity-crisis/class-rest-endpoints.php'
 	),
 	'Automattic\\Jetpack\\IdentityCrisis\\UI' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/identity-crisis/class-ui.php'
 	),
 	'Automattic\\Jetpack\\IdentityCrisis\\URL_Secret' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/identity-crisis/class-url-secret.php'
 	),
 	'Automattic\\Jetpack\\Identity_Crisis' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/identity-crisis/class-identity-crisis.php'
 	),
 	'Automattic\\Jetpack\\Modules' => array(
-		'version' => '7.0.1.0',
+		'version' => '7.1.2.0',
 		'path'    => $vendorDir . '/automattic/jetpack-status/src/class-modules.php'
 	),
 	'Automattic\\Jetpack\\Partner' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-partner.php'
 	),
 	'Automattic\\Jetpack\\Partner_Coupon' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-partner-coupon.php'
 	),
 	'Automattic\\Jetpack\\Paths' => array(
-		'version' => '7.0.1.0',
+		'version' => '7.1.2.0',
 		'path'    => $vendorDir . '/automattic/jetpack-status/src/class-paths.php'
 	),
 	'Automattic\\Jetpack\\Redirect' => array(
-		'version' => '4.0.0.0',
+		'version' => '4.0.1.0',
 		'path'    => $vendorDir . '/automattic/jetpack-redirect/src/class-redirect.php'
 	),
 	'Automattic\\Jetpack\\Roles' => array(
-		'version' => '4.0.0.0',
+		'version' => '4.0.1.0',
 		'path'    => $vendorDir . '/automattic/jetpack-roles/src/class-roles.php'
 	),
 	'Automattic\\Jetpack\\Status' => array(
-		'version' => '7.0.1.0',
+		'version' => '7.1.2.0',
 		'path'    => $vendorDir . '/automattic/jetpack-status/src/class-status.php'
 	),
 	'Automattic\\Jetpack\\Status\\Cache' => array(
-		'version' => '7.0.1.0',
+		'version' => '7.1.2.0',
 		'path'    => $vendorDir . '/automattic/jetpack-status/src/class-cache.php'
 	),
 	'Automattic\\Jetpack\\Status\\Host' => array(
-		'version' => '7.0.1.0',
+		'version' => '7.1.2.0',
 		'path'    => $vendorDir . '/automattic/jetpack-status/src/class-host.php'
 	),
 	'Automattic\\Jetpack\\Status\\Request' => array(
-		'version' => '7.0.1.0',
+		'version' => '7.1.2.0',
 		'path'    => $vendorDir . '/automattic/jetpack-status/src/class-request.php'
 	),
 	'Automattic\\Jetpack\\Status\\Visitor' => array(
-		'version' => '7.0.1.0',
+		'version' => '7.1.2.0',
 		'path'    => $vendorDir . '/automattic/jetpack-status/src/class-visitor.php'
 	),
 	'Automattic\\Jetpack\\Terms_Of_Service' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-terms-of-service.php'
 	),
 	'Automattic\\Jetpack\\Tracking' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/src/class-tracking.php'
 	),
 	'Automattic\\WCShipping\\Abilities\\Abilities' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Abilities/Abilities.php'
 	),
 	'Automattic\\WCShipping\\Abilities\\ShippingLabelsReport' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Abilities/ShippingLabelsReport.php'
 	),
 	'Automattic\\WCShipping\\Analytics\\LabelsService' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Analytics/LabelsService.php'
 	),
 	'Automattic\\WCShipping\\Analytics\\ShippingLabel' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Analytics/ShippingLabel.php'
 	),
 	'Automattic\\WCShipping\\Analytics\\ShippingLabelRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Analytics/ShippingLabelRESTController.php'
 	),
 	'Automattic\\WCShipping\\Autoloader' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Autoloader.php'
 	),
 	'Automattic\\WCShipping\\Banners\\Banners' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Banners/Banners.php'
 	),
 	'Automattic\\WCShipping\\Banners\\BulkLabelsBanner' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Banners/BulkLabelsBanner.php'
 	),
 	'Automattic\\WCShipping\\Bulk\\BatchableApiClient' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Bulk/BatchableApiClient.php'
 	),
 	'Automattic\\WCShipping\\Bulk\\Models\\PrintQueueItem' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Bulk/Models/PrintQueueItem.php'
 	),
 	'Automattic\\WCShipping\\Bulk\\PrintQueueRepository' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Bulk/PrintQueueRepository.php'
 	),
 	'Automattic\\WCShipping\\Carrier\\FedEx\\FedExCarrierStrategyRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Carrier/FedEx/FedExCarrierStrategyRESTController.php'
 	),
 	'Automattic\\WCShipping\\Carrier\\FedEx\\FedExCarrierStrategyService' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Carrier/FedEx/FedExCarrierStrategyService.php'
 	),
 	'Automattic\\WCShipping\\Carrier\\FedEx\\FedExTosErrorInterceptor' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Carrier/FedEx/FedExTosErrorInterceptor.php'
 	),
 	'Automattic\\WCShipping\\Carrier\\UPSDAP\\UPSDAPCarrierStrategyRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Carrier/UPSDAP/UPSDAPCarrierStrategyRESTController.php'
 	),
 	'Automattic\\WCShipping\\Carrier\\UPSDAP\\UPSDAPCarrierStrategyService' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Carrier/UPSDAP/UPSDAPCarrierStrategyService.php'
 	),
 	'Automattic\\WCShipping\\Checkout\\CheckoutController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Checkout/CheckoutController.php'
 	),
 	'Automattic\\WCShipping\\Checkout\\CheckoutNotifier' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Checkout/CheckoutNotifier.php'
 	),
 	'Automattic\\WCShipping\\Checkout\\CheckoutService' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Checkout/CheckoutService.php'
 	),
 	'Automattic\\WCShipping\\Checkout\\StoreNotice' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Checkout/StoreNotice.php'
 	),
 	'Automattic\\WCShipping\\Checkout\\StoreNoticeTypes' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Checkout/StoreNoticeTypes.php'
 	),
 	'Automattic\\WCShipping\\Connect\\ConnectServerErrorCodes' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Connect/ConnectServerErrorCodes.php'
 	),
+	'Automattic\\WCShipping\\Connect\\PdfResponse' => array(
+		'version' => 'dev-release/2.5.3',
+		'path'    => $baseDir . '/src/Connect/PdfResponse.php'
+	),
 	'Automattic\\WCShipping\\Customs\\CustomsRequirementsRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Customs/CustomsRequirementsRESTController.php'
 	),
 	'Automattic\\WCShipping\\DOM\\Manipulation' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/DOM/Manipulation.php'
 	),
 	'Automattic\\WCShipping\\Emails\\WC_Admin_Return_Label_Email' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Emails/WC_Admin_Return_Label_Email.php'
 	),
 	'Automattic\\WCShipping\\Emails\\WC_Return_Label_Email' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Emails/WC_Return_Label_Email.php'
 	),
 	'Automattic\\WCShipping\\Exceptions\\RESTRequestException' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Exceptions/RESTRequestException.php'
 	),
 	'Automattic\\WCShipping\\FeatureFlags\\FeatureFlags' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/FeatureFlags/FeatureFlags.php'
 	),
 	'Automattic\\WCShipping\\Fulfillments\\FulfillmentNotificationType' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Fulfillments/FulfillmentNotificationType.php'
 	),
+	'Automattic\\WCShipping\\Fulfillments\\FulfillmentsPrivacy' => array(
+		'version' => 'dev-release/2.5.3',
+		'path'    => $baseDir . '/src/Fulfillments/FulfillmentsPrivacy.php'
+	),
 	'Automattic\\WCShipping\\Fulfillments\\FulfillmentsService' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Fulfillments/FulfillmentsService.php'
 	),
 	'Automattic\\WCShipping\\Fulfillments\\ShippingFulfillment' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Fulfillments/ShippingFulfillment.php'
 	),
 	'Automattic\\WCShipping\\Fulfillments\\ShippingFulfillmentsDataStore' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Fulfillments/ShippingFulfillmentsDataStore.php'
 	),
 	'Automattic\\WCShipping\\Integrations\\AssetsRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Integrations/AssetsRESTController.php'
 	),
 	'Automattic\\WCShipping\\Integrations\\ConfigRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Integrations/ConfigRESTController.php'
 	),
 	'Automattic\\WCShipping\\Integrations\\Garden' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Integrations/Garden.php'
 	),
 	'Automattic\\WCShipping\\Integrations\\TosRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Integrations/TosRESTController.php'
 	),
 	'Automattic\\WCShipping\\Integrations\\WCST' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Integrations/WCST.php'
 	),
 	'Automattic\\WCShipping\\Integrations\\WooCommerceBlocksIntegration' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Integrations/WooCommerceBlocksIntegration.php'
 	),
 	'Automattic\\WCShipping\\Integrations\\WooCommerceShipmentTracking' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Integrations/WooCommerceShipmentTracking.php'
 	),
 	'Automattic\\WCShipping\\LabelPurchase\\AddressNormalizationService' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelPurchase/AddressNormalizationService.php'
 	),
 	'Automattic\\WCShipping\\LabelPurchase\\AddressRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelPurchase/AddressRESTController.php'
 	),
 	'Automattic\\WCShipping\\LabelPurchase\\EligibilityRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelPurchase/EligibilityRESTController.php'
 	),
 	'Automattic\\WCShipping\\LabelPurchase\\LabelPreviewRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelPurchase/LabelPreviewRESTController.php'
 	),
 	'Automattic\\WCShipping\\LabelPurchase\\LabelPrintController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelPurchase/LabelPrintController.php'
 	),
 	'Automattic\\WCShipping\\LabelPurchase\\LabelPrintService' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelPurchase/LabelPrintService.php'
 	),
 	'Automattic\\WCShipping\\LabelPurchase\\LabelPurchaseRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelPurchase/LabelPurchaseRESTController.php'
 	),
 	'Automattic\\WCShipping\\LabelPurchase\\LabelPurchaseService' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelPurchase/LabelPurchaseService.php'
 	),
 	'Automattic\\WCShipping\\LabelPurchase\\LabelRefundRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelPurchase/LabelRefundRESTController.php'
 	),
 	'Automattic\\WCShipping\\LabelPurchase\\LabelStatusController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelPurchase/LabelStatusController.php'
 	),
 	'Automattic\\WCShipping\\LabelPurchase\\OrdersShippingContextRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelPurchase/OrdersShippingContextRESTController.php'
 	),
+	'Automattic\\WCShipping\\LabelPurchase\\PackageMeta' => array(
+		'version' => 'dev-release/2.5.3',
+		'path'    => $baseDir . '/src/LabelPurchase/PackageMeta.php'
+	),
 	'Automattic\\WCShipping\\LabelPurchase\\View' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelPurchase/View.php'
 	),
 	'Automattic\\WCShipping\\LabelPurchase\\ViewService' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelPurchase/ViewService.php'
 	),
 	'Automattic\\WCShipping\\LabelRate\\LabelRateRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelRate/LabelRateRESTController.php'
 	),
 	'Automattic\\WCShipping\\LabelRate\\LabelRateService' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelRate/LabelRateService.php'
 	),
 	'Automattic\\WCShipping\\LabelSettings\\AccountSettingsRestController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelSettings/AccountSettingsRestController.php'
 	),
 	'Automattic\\WCShipping\\LabelSettings\\SelfHelpRestController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelSettings/SelfHelpRestController.php'
 	),
 	'Automattic\\WCShipping\\LabelSettings\\ServiceDataRefreshRestController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/LabelSettings/ServiceDataRefreshRestController.php'
 	),
 	'Automattic\\WCShipping\\Loader' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Loader.php'
 	),
 	'Automattic\\WCShipping\\Logger' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Logger.php'
 	),
 	'Automattic\\WCShipping\\Migration\\LegacyLabelMigrator' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Migration/LegacyLabelMigrator.php'
 	),
 	'Automattic\\WCShipping\\Migration\\LegacySettingsMigrator' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Migration/LegacySettingsMigrator.php'
 	),
 	'Automattic\\WCShipping\\Migration\\MigrationController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Migration/MigrationController.php'
 	),
 	'Automattic\\WCShipping\\Migration\\MigrationNotices' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Migration/MigrationNotices.php'
 	),
 	'Automattic\\WCShipping\\Migration\\MigrationState' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Migration/MigrationState.php'
 	),
 	'Automattic\\WCShipping\\Onboarding\\SettingsPage' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Onboarding/SettingsPage.php'
 	),
 	'Automattic\\WCShipping\\OriginAddresses\\OriginAddressService' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/OriginAddresses/OriginAddressService.php'
 	),
 	'Automattic\\WCShipping\\PackageAssignment\\PackageAssignmentRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/PackageAssignment/PackageAssignmentRESTController.php'
 	),
 	'Automattic\\WCShipping\\PackageAssignment\\PackageAssignmentService' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/PackageAssignment/PackageAssignmentService.php'
 	),
 	'Automattic\\WCShipping\\Packages\\Package' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Packages/Package.php'
 	),
 	'Automattic\\WCShipping\\Packages\\PackageRepository' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Packages/PackageRepository.php'
 	),
 	'Automattic\\WCShipping\\Packages\\PackageValidationException' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Packages/PackageValidationException.php'
 	),
 	'Automattic\\WCShipping\\Packages\\PackagesAsArraysSanitizer' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Packages/PackagesAsArraysSanitizer.php'
 	),
 	'Automattic\\WCShipping\\Packages\\PackagesRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Packages/PackagesRESTController.php'
 	),
 	'Automattic\\WCShipping\\Promo\\PromoRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Promo/PromoRESTController.php'
 	),
 	'Automattic\\WCShipping\\Promo\\PromoService' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Promo/PromoService.php'
 	),
 	'Automattic\\WCShipping\\RestApi\\Routes\\V2\\AbstractController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/RestAPi/Routes/V2/AbstractController.php'
 	),
 	'Automattic\\WCShipping\\RestApi\\Routes\\V2\\AbstractSchema' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/RestAPi/Routes/V2/AdbstractSchema.php'
 	),
 	'Automattic\\WCShipping\\RestApi\\Routes\\V2\\Addresses\\AddressSchema' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/RestAPi/Routes/V2/Addresses/AddressSchema.php'
 	),
 	'Automattic\\WCShipping\\RestApi\\Routes\\V2\\Addresses\\Controller' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/RestAPi/Routes/V2/Addresses/Controller.php'
 	),
 	'Automattic\\WCShipping\\ScanForm\\ScanForm' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/ScanForm/ScanForm.php'
 	),
 	'Automattic\\WCShipping\\ScanForm\\ScanFormHistoryRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/ScanForm/ScanFormHistoryRESTController.php'
 	),
 	'Automattic\\WCShipping\\ScanForm\\ScanFormRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/ScanForm/ScanFormRESTController.php'
 	),
 	'Automattic\\WCShipping\\ScanForm\\ScanFormService' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/ScanForm/ScanFormService.php'
 	),
 	'Automattic\\WCShipping\\ServiceData\\ServiceSchemasFetcherService' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/ServiceData/ServiceSchemasFetcherService.php'
 	),
 	'Automattic\\WCShipping\\ServiceData\\ServiceStatusRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/ServiceData/ServiceStatusRESTController.php'
 	),
 	'Automattic\\WCShipping\\ServiceData\\ServicesErrorNotice' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/ServiceData/ServicesErrorNotice.php'
 	),
 	'Automattic\\WCShipping\\Shipment\\Address' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Shipment/Address.php'
 	),
 	'Automattic\\WCShipping\\Shipment\\ShipmentFromLabelGenerator' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Shipment/ShipmentFromLabelGenerator.php'
 	),
 	'Automattic\\WCShipping\\Shipments\\Models\\Shipment' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Shipments/Models/Shipment.php'
 	),
 	'Automattic\\WCShipping\\Shipments\\Models\\ShipmentItem' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Shipments/Models/ShipmentItem.php'
 	),
 	'Automattic\\WCShipping\\Shipments\\Models\\Shipments' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Shipments/Models/Shipments.php'
 	),
 	'Automattic\\WCShipping\\Shipments\\ShipmentDataValidator' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Shipments/ShipmentDataValidator.php'
 	),
 	'Automattic\\WCShipping\\Shipments\\ShipmentsRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Shipments/ShipmentsRESTController.php'
 	),
 	'Automattic\\WCShipping\\Shipments\\ShipmentsService' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Shipments/ShipmentsService.php'
 	),
 	'Automattic\\WCShipping\\StoreApi\\AbstractStoreApiExtension' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/StoreApi/AbstractStoreApiExtension.php'
 	),
 	'Automattic\\WCShipping\\StoreApi\\Extensions\\BlocksCheckoutAddressValidationExtension' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/StoreApi/Extensions/BlocksCheckoutAddressValidationExtension.php'
 	),
 	'Automattic\\WCShipping\\StoreApi\\StoreApiExtendSchema' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/StoreApi/StoreApiExtendSchema.php'
 	),
 	'Automattic\\WCShipping\\StoreApi\\StoreApiExtensionController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/StoreApi/StoreApiExtensionController.php'
 	),
 	'Automattic\\WCShipping\\Testing\\E2ESeedData' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Testing/E2ESeedData.php'
 	),
 	'Automattic\\WCShipping\\Testing\\WCConnectE2EAPIClientMock' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Testing/WCConnectE2EAPIClientMock.php'
 	),
 	'Automattic\\WCShipping\\Testing\\WCConnectE2EConnectionShim' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Testing/WCConnectE2EConnectionShim.php'
 	),
 	'Automattic\\WCShipping\\Tests\\Abilities\\ShippingLabelsReportTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Abilities/ShippingLabelsReportTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\Analytics\\LabelsServiceTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Analytics/LabelsServiceTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\Analytics\\ShippingLabelRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Analytics/ShippingLabelRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\AssetsRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Integrations/AssetsRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\Banners\\BannersTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Banners/BannersTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\Banners\\BulkLabelsBannerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Banners/BulkLabelsBannerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\ConfigRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Integrations/ConfigRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\Connect\\WCConnectNuxTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Connect/WCConnectNuxTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\Emails\\WC_Admin_Return_Label_Email_Test' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Emails/WC_Admin_Return_Label_Email_Test.php'
 	),
 	'Automattic\\WCShipping\\Tests\\Emails\\WC_Return_Label_Email_Test' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Emails/WC_Return_Label_Email_Test.php'
 	),
 	'Automattic\\WCShipping\\Tests\\LabelPurchase\\AddressNormalizationServiceTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LabelPurchase/AddressNormalizationServiceTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\LoaderEmailTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LoaderEmailTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\Packages\\PackageRepositoryTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Packages/PackageRepositoryTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\Packages\\PackagesAsArraysSanitizerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Packages/PackagesAsArraysSanitizerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\Promo\\PromoServiceTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Promo/PromoServiceTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\ServiceData\\ServiceStatusRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/ServiceData/ServiceStatusRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\ServiceData\\ServicesErrorNoticeTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/ServiceData/ServicesErrorNoticeTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\Shipments\\Models\\ShipmentItemTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Shipments/Models/ShipmentItemTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\Testing\\WCConnectE2EConnectionShimTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Testing/WCConnectE2EConnectionShimTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\TosRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Integrations/TosRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\TracksTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/TracksTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\WCShippingRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/WCShippingRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\WPCOMConnection\\WPCOMConnectionRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/WPCOMConnection/WPCOMConnectionRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\WooCommerceShipmentTrackingTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Integrations/WooCommerceShipmentTrackingTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Bulk\\BatchableApiClientFraudSignalsTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Bulk/BatchableApiClientFraudSignalsTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Bulk\\BatchableApiClientTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Bulk/BatchableApiClientTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Bulk\\Models\\PrintQueueItemTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Bulk/Models/PrintQueueItemTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Bulk\\PrintQueueRepositoryTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Bulk/PrintQueueRepositoryTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Carrier\\UPSDAP\\UPSDAPCarrierStrategyRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Carrier/UPSDAP/UPSDAPCarrierStrategyRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Connect\\ConnectServerErrorCodesTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Connect/ConnectServerErrorCodesTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Connect\\WCConnectAPIClientLiveErrorParsingTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Connect/WCConnectAPIClientLiveErrorParsingTest.php'
 	),
+	'Automattic\\WCShipping\\Tests\\php\\Connect\\WCConnectAPIClientLivePdfResponseTest' => array(
+		'version' => 'dev-release/2.5.3',
+		'path'    => $baseDir . '/tests/php/Connect/WCConnectAPIClientLivePdfResponseTest.php'
+	),
 	'Automattic\\WCShipping\\Tests\\php\\Customs\\CustomsRequirementsRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Customs/CustomsRequirementsRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\DummyServiceSchemasStore' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LoaderTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Exceptions\\RESTRequestExceptionTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Exceptions/RESTRequestExceptionTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\FeatureFlags\\FeatureFlagsTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/FeatureFlags/FeatureFlagsTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Fulfillments\\FulfillmentsClassResolverTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Fulfillments/FulfillmentsClassResolverTest.php'
 	),
+	'Automattic\\WCShipping\\Tests\\php\\Fulfillments\\FulfillmentsPrivacyTest' => array(
+		'version' => 'dev-release/2.5.3',
+		'path'    => $baseDir . '/tests/php/Fulfillments/FulfillmentsPrivacyTest.php'
+	),
 	'Automattic\\WCShipping\\Tests\\php\\Fulfillments\\FulfillmentsServiceTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Fulfillments/FulfillmentsServiceTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Fulfillments\\ShippingFulfillmentFallbackTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Fulfillments/ShippingFulfillmentFallbackTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Fulfillments\\ShippingFulfillmentTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Fulfillments/ShippingFulfillmentTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\LabelPurchase\\AddressRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LabelPurchase/AddressRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\LabelPurchase\\BatchFixturesTrait' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LabelPurchase/BatchFixturesTrait.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\LabelPurchase\\EligibilityRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LabelPurchase/EligibilityRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\LabelPurchase\\LabelPrintControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LabelPurchase/LabelPrintControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\LabelPurchase\\LabelPrintServiceTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LabelPurchase/LabelPrintServiceTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\LabelPurchase\\LabelPurchaseRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LabelPurchase/LabelPurchaseRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\LabelPurchase\\LabelPurchaseServiceTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LabelPurchase/LabelPurchaseServiceTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\LabelPurchase\\LabelRefundRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LabelPurchase/LabelRefundRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\LabelPurchase\\OrdersShippingContextRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LabelPurchase/OrdersShippingContextRESTControllerTest.php'
 	),
+	'Automattic\\WCShipping\\Tests\\php\\LabelPurchase\\PackageMetaTest' => array(
+		'version' => 'dev-release/2.5.3',
+		'path'    => $baseDir . '/tests/php/LabelPurchase/PackageMetaTest.php'
+	),
+	'Automattic\\WCShipping\\Tests\\php\\LabelPurchase\\PackageMetaWakeupProbe' => array(
+		'version' => 'dev-release/2.5.3',
+		'path'    => $baseDir . '/tests/php/LabelPurchase/PackageMetaWakeupProbe.php'
+	),
 	'Automattic\\WCShipping\\Tests\\php\\LabelPurchase\\TestableView' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LabelPurchase/ViewTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\LabelRate\\LabelRateRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LabelRate/LabelRateRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\LabelRate\\LabelRateServiceTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LabelRate/LabelRateServiceTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\LabelSettings\\AccountSettingsRestControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LabelSettings/AccountSettingsRestControllerTest.php'
 	),
+	'Automattic\\WCShipping\\Tests\\php\\LoaderAdminNoticesTest' => array(
+		'version' => 'dev-release/2.5.3',
+		'path'    => $baseDir . '/tests/php/LoaderAdminNoticesTest.php'
+	),
 	'Automattic\\WCShipping\\Tests\\php\\LoaderTosRouteTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LoaderTosRouteTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Loader_Test' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LoaderTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Migration\\LegacyLabelMigratorTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Migration/LegacyLabelMigratorTest.php'
 	),
+	'Automattic\\WCShipping\\Tests\\php\\Migration\\MigrationNoticesTest' => array(
+		'version' => 'dev-release/2.5.3',
+		'path'    => $baseDir . '/tests/php/Migration/MigrationNoticesTest.php'
+	),
+	'Automattic\\WCShipping\\Tests\\php\\NoticeSchemasStore' => array(
+		'version' => 'dev-release/2.5.3',
+		'path'    => $baseDir . '/tests/php/LoaderAdminNoticesTest.php'
+	),
 	'Automattic\\WCShipping\\Tests\\php\\PackageAssignment\\PackageAssignmentRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/PackageAssignment/PackageAssignmentRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\PackageAssignment\\PackageAssignmentServiceTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/PackageAssignment/PackageAssignmentServiceTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Packages\\PackagesRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Packages/PackagesRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Promo\\PromoRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Promo/PromoRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\RestAPi\\Routes\\V2\\Addresses\\ControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/RestAPi/Routes/V2/Addresses/ControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\ScanForm\\ScanFormFeatureTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/ScanForm/ScanFormFeatureTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\ScanForm\\ScanFormHistoryRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/ScanForm/ScanFormHistoryRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\ScanForm\\ScanFormRESTControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/ScanForm/ScanFormRESTControllerTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\ScanForm\\ScanFormServiceTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/ScanForm/ScanFormServiceTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Shipment\\AddressTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Shipment/AddressTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Shipments\\ShipmentDataValidatorTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Shipments/ShipmentDataValidatorTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Shipments\\ShipmentsServiceTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Shipments/ShipmentsServiceTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\TestLoader' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LoaderTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\TosRouteTestLoader' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LoaderTosRouteTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Utilities\\BaseModelTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Utilities/BaseModelTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Utils\\ProductCustomsDataTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Utils/ProductCustomsDataTest.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\Utils\\UtilsTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Utils/UtilsTest.php'
 	),
-	'Automattic\\WCShipping\\Tests\\php\\WCShippingRESTControllerTest' => array(
-		'version' => 'dev-trunk',
-		'path'    => $baseDir . '/tests/php/WCShippingRESTController.php'
-	),
 	'Automattic\\WCShipping\\Tests\\php\\WCShipping_Test_Case' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/WCShipping_Test_Case.php'
 	),
 	'Automattic\\WCShipping\\Tests\\php\\classes\\WC_Connect_Service_Settings_Store_Test' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/classes/WC_Connect_Service_Settings_Store_Test.php'
 	),
 	'Automattic\\WCShipping\\Tracks' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Tracks.php'
 	),
 	'Automattic\\WCShipping\\Utilities\\AddressUtils' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Utilities/AddressUtils.php'
 	),
 	'Automattic\\WCShipping\\Utilities\\BaseModel' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Utilities/BaseModel.php'
 	),
 	'Automattic\\WCShipping\\Utilities\\USPSTerritories' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Utilities/USPSTerritories.php'
 	),
 	'Automattic\\WCShipping\\Utils' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Utils.php'
 	),
 	'Automattic\\WCShipping\\Validators' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/Validators.php'
 	),
 	'Automattic\\WCShipping\\WCShippingRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/WCShippingRESTController.php'
 	),
 	'Automattic\\WCShipping\\WPCOMConnection\\ConnectionPermissions' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/WPCOMConnection/ConnectionPermissions.php'
 	),
 	'Automattic\\WCShipping\\WPCOMConnection\\WPCOMConnectionRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/src/WPCOMConnection/WPCOMConnectionRESTController.php'
 	),
 	'CheckoutNotifierTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Checkout/CheckoutNotifierTest.php'
 	),
 	'CheckoutServiceTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Checkout/CheckoutServiceTest.php'
 	),
 	'Container' => array(
@@ -1083,7 +1151,7 @@ return array(
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-container.php'
 	),
 	'DummyOrderItem' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Shipment/ShipmentFromLabelGeneratorTest.php'
 	),
 	'Hook_Manager' => array(
@@ -1091,31 +1159,31 @@ return array(
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-hook-manager.php'
 	),
 	'Jetpack_IXR_Client' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/legacy/class-jetpack-ixr-client.php'
 	),
 	'Jetpack_IXR_ClientMulticall' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/legacy/class-jetpack-ixr-clientmulticall.php'
 	),
 	'Jetpack_Options' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/legacy/class-jetpack-options.php'
 	),
 	'Jetpack_Signature' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/legacy/class-jetpack-signature.php'
 	),
 	'Jetpack_Tracks_Client' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/legacy/class-jetpack-tracks-client.php'
 	),
 	'Jetpack_Tracks_Event' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/legacy/class-jetpack-tracks-event.php'
 	),
 	'Jetpack_XMLRPC_Server' => array(
-		'version' => '9.1.2.0',
+		'version' => '9.19.0.0',
 		'path'    => $vendorDir . '/automattic/jetpack-connection/legacy/class-jetpack-xmlrpc-server.php'
 	),
 	'Latest_Autoloader_Guard' => array(
@@ -1123,7 +1191,7 @@ return array(
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-latest-autoloader-guard.php'
 	),
 	'LegacySettingsMigratorTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Migration/LegacySettingsMigratorTest.php'
 	),
 	'Manifest_Reader' => array(
@@ -1131,7 +1199,7 @@ return array(
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-manifest-reader.php'
 	),
 	'OriginAddressServiceTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/OriginAddresses/OriginAddressServiceTest.php'
 	),
 	'PHP_Autoloader' => array(
@@ -1139,7 +1207,7 @@ return array(
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-php-autoloader.php'
 	),
 	'PackageTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Packages/PackageTest.php'
 	),
 	'Path_Processor' => array(
@@ -1155,11 +1223,11 @@ return array(
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-plugins-handler.php'
 	),
 	'ShipmentFromLabelGeneratorTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Shipment/ShipmentFromLabelGeneratorTest.php'
 	),
 	'Shipping_Sample_test' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/test-sample.php'
 	),
 	'Shutdown_Handler' => array(
@@ -1167,31 +1235,31 @@ return array(
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-shutdown-handler.php'
 	),
 	'StoreApiExtensionControllerTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/StoreApi/StoreApiExtensionControllerTest.php'
 	),
 	'StoreNoticeTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Checkout/StoreNoticeTest.php'
 	),
 	'SuggestedAddressNoticeSanitizationTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Checkout/SuggestedAddressNoticeSanitizationTest.php'
 	),
 	'TestLabelPreviewRESTController' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LabelPurchase/LabelPreviewRESTControllerTest.php'
 	),
 	'TestableShipmentFromLabelGenerator' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Shipment/ShipmentFromLabelGeneratorTest.php'
 	),
 	'UPSDAPCarrierStrategyServiceTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Carrier/UPSDAP/UPSDAPCarrierStrategyServiceTest.php'
 	),
 	'USPSTerritoriesTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Utilities/USPSTerritoriesTest.php'
 	),
 	'Version_Loader' => array(
@@ -1203,87 +1271,87 @@ return array(
 		'path'    => $vendorDir . '/automattic/jetpack-autoloader/src/class-version-selector.php'
 	),
 	'ViewServiceTest' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/LabelPurchase/ViewServiceTest.php'
 	),
 	'WC_Connect_Compatibility_WCShipping_Packages' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/Double/WC_Connect_Compatibility_WCShipping_Packages.php'
 	),
 	'WC_Connect_Package_Settings_Test' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/classes/WC_Connect_Package_Settings_Test.php'
 	),
 	'WC_Connect_Payment_Methods_Store_Test' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/classes/WC_Connect_Payment_Methods_Store_Test.php'
 	),
 	'WC_REST_Connect_Address_Normalization_Controller_Test' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/classes/legacy-api-controllers/WC_REST_Connect_Address_Normalization_Controller_Test.php'
 	),
 	'WC_REST_Connect_Packages_Controller_Test' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/classes/legacy-api-controllers/WC_REST_Connect_Packages_Controller_Test.php'
 	),
 	'WC_REST_Connect_Shipping_Carrier_Types_Controller_Test' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/classes/legacy-api-controllers/WC_REST_Connect_Shipping_Carrier_Types_Controller_Test.php'
 	),
 	'WC_REST_Connect_Shipping_Label_Controller_Test' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/classes/legacy-api-controllers/WC_REST_Connect_Shipping_Label_Controller_Test.php'
 	),
 	'WC_REST_Connect_Subscriptions_Controller_Test' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $baseDir . '/tests/php/classes/legacy-api-controllers/WC_REST_Connect_Subscriptions_Controller_Test.php'
 	),
 	'WooCommerce\\BoxPacker\\Abstract_Item' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $vendorDir . '/woocommerce/box-packer/src/class-abstract-item.php'
 	),
 	'WooCommerce\\BoxPacker\\Abstract_Packer' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $vendorDir . '/woocommerce/box-packer/src/class-abstract-packer.php'
 	),
 	'WooCommerce\\BoxPacker\\Box' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $vendorDir . '/woocommerce/box-packer/src/interface-box.php'
 	),
 	'WooCommerce\\BoxPacker\\DVDoug\\Box' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $vendorDir . '/woocommerce/box-packer/src/dvdoug/class-box.php'
 	),
 	'WooCommerce\\BoxPacker\\DVDoug\\Item' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $vendorDir . '/woocommerce/box-packer/src/dvdoug/class-item.php'
 	),
 	'WooCommerce\\BoxPacker\\DVDoug\\Packer' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $vendorDir . '/woocommerce/box-packer/src/dvdoug/class-packer.php'
 	),
 	'WooCommerce\\BoxPacker\\DVDoug\\Probe_Packer' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $vendorDir . '/woocommerce/box-packer/src/dvdoug/class-probe-packer.php'
 	),
 	'WooCommerce\\BoxPacker\\DVDoug\\Util' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $vendorDir . '/woocommerce/box-packer/src/dvdoug/trait-util.php'
 	),
 	'WooCommerce\\BoxPacker\\Original\\Box' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $vendorDir . '/woocommerce/box-packer/src/original/class-box.php'
 	),
 	'WooCommerce\\BoxPacker\\Original\\Item' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $vendorDir . '/woocommerce/box-packer/src/original/class-item.php'
 	),
 	'WooCommerce\\BoxPacker\\Original\\Packer' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $vendorDir . '/woocommerce/box-packer/src/original/class-packer.php'
 	),
 	'WooCommerce\\BoxPacker\\Package' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $vendorDir . '/woocommerce/box-packer/src/class-package.php'
 	),
 	'WooCommerce\\BoxPacker\\Vendor\\DVDoug\\BoxPacker\\Box' => array(
@@ -1415,7 +1483,7 @@ return array(
 		'path'    => $vendorDir . '/woocommerce/box-packer/lib/psr-log/NullLogger.php'
 	),
 	'WooCommerce\\BoxPacker\\WC_Boxpack' => array(
-		'version' => 'dev-trunk',
+		'version' => 'dev-release/2.5.3',
 		'path'    => $vendorDir . '/woocommerce/box-packer/src/class-wc-boxpack.php'
 	),
 );

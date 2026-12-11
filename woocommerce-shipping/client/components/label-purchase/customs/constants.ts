@@ -64,5 +64,14 @@ export const itnMatchingRegex =
 // TARIC exemption code sent as the EU S-PID when an item has no GTIN/EAN barcode.
 export const NO_STANDARDIZED_PRODUCT_ID = 'Y081';
 
-// EasyPost limit for the customs item `code`, `manufacturer_product_id` and `standardized_product_id`.
-export const MAX_PRODUCT_ID_LENGTH = 64;
+// Matches the strictest carrier: USPS caps the SKU (M-PID) and GTIN/EAN (S-PID)
+// at 50, EasyPost the manufacturer part number (NS-PID) at 64.
+export const MAX_PRODUCT_ID_LENGTHS = {
+	code: 50,
+	manufacturerProductId: 64,
+	standardizedProductId: 50,
+} as const;
+
+// Matches the WooCommerce Shipping server, which rejects these in EU product IDs
+// only at purchase, because USPS refuses them after the label is paid for.
+export const EU_PRODUCT_ID_FORBIDDEN_CHARACTERS = /[[\];=\p{Cc}\p{Zl}\p{Zp}]/u;

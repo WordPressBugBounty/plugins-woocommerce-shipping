@@ -1,15 +1,7 @@
 import { ExternalLink, Notice } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
+import { isHttpUrl } from 'utils';
 import { useServiceStatus } from './use-service-status';
-
-const isHttpUrl = ( url: string ): boolean => {
-	try {
-		const { protocol } = new URL( url );
-		return protocol === 'http:' || protocol === 'https:';
-	} catch {
-		return false;
-	}
-};
 
 /**
  * Displays service status notices fetched from the Connect Server.

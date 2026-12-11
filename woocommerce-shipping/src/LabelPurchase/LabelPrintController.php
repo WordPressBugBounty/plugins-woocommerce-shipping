@@ -179,7 +179,7 @@ class LabelPrintController extends WCShippingRESTController {
 		}
 
 		return array(
-			'mimeType'   => $raw_response['headers']['content-type'],
+			'mimeType'   => 'application/pdf',
 			'b64Content' => base64_encode( $raw_response['body'] ),
 			'success'    => true,
 		);

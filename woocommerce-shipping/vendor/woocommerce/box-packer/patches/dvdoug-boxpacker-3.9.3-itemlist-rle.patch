@@ -1,0 +1,422 @@
+diff -ruN a/ItemList.php b/ItemList.php
+--- a/ItemList.php
++++ b/ItemList.php
+@@ -8,34 +8,34 @@
+ declare (strict_types=1);
+ namespace WooCommerce\BoxPacker\Vendor\DVDoug\BoxPacker;
+ 
+-use function array_key_last;
+-use function array_pop;
+ use function array_reverse;
+-use function array_slice;
+ use ArrayIterator;
+ use function count;
+ use Countable;
+-use function current;
+-use function end;
+ use IteratorAggregate;
+-use function key;
+-use const PHP_VERSION_ID;
+-use function prev;
+ use Traversable;
+ use function usort;
+ /**
+  * List of items to be packed, ordered by volume.
+  *
++ * PATCHED by woocommerce/box-packer: stored run-length encoded. Each run is [Item, qty] for
++ * consecutive copies of the same object, so copies of one item cost O(1), not O(qty).
++ * The order of items is exactly what the one-slot-per-unit list had.
++ *
+  * @author Doug Wright
+  */
+ class ItemList implements Countable, IteratorAggregate
+ {
+     /**
+-     * List containing items.
++     * Runs of [Item, qty], smallest first; the largest item is at the end (like the old list).
+      *
+-     * @var Item[]
++     * @var array<int, array{0: Item, 1: int}>
++     */
++    private $runs = [];
++    /**
++     * @var int
+      */
+-    private $list = [];
++    private $count = 0;
+     /**
+      * Has this list already been sorted?
+      *
+@@ -57,16 +57,94 @@
+     public static function fromArray(array $items, bool $preSorted = \false): self
+     {
+         $list = new static();
+-        $list->list = array_reverse($items);
+         // internal sort is largest at the end
++        foreach (array_reverse($items) as $item) {
++            $list->push($item, 1);
++        }
+         $list->isSorted = $preSorted;
+         return $list;
+     }
+-    public function insert(Item $item, int $qty = 1): void
++    /**
++     * @internal Build from runs given largest first (the order extract() returns them), already sorted.
++     *
++     * @param array<int, array{0: Item, 1: int}> $runsLargestFirst
++     */
++    public static function fromRuns(array $runsLargestFirst): self
++    {
++        $list = new static();
++        $list->pushRunsReversed($runsLargestFirst);
++        $list->isSorted = \true;
++        return $list;
++    }
++    /**
++     * @internal New sorted list: $runsLargestFirst on top of the items of $below.
++     *
++     * @param array<int, array{0: Item, 1: int}> $runsLargestFirst
++     */
++    public static function fromRunsOnTopOf(array $runsLargestFirst, self $below): self
+     {
+-        for ($i = 0; $i < $qty; ++$i) {
+-            $this->list[] = $item;
++        $list = clone $below;
++        $list->sortIfNeeded();
++        $list->hasConstrainedItems = null;
++        $list->pushRunsReversed($runsLargestFirst);
++        return $list;
++    }
++    private function pushRunsReversed(array $runsLargestFirst): void
++    {
++        for ($i = count($runsLargestFirst) - 1; $i >= 0; --$i) {
++            $this->push($runsLargestFirst[$i][0], $runsLargestFirst[$i][1]);
++        }
++    }
++    private function push(Item $item, int $qty): void
++    {
++        if ($qty <= 0) {
++            return;
++        }
++        $last = count($this->runs) - 1;
++        if ($last >= 0 && $this->runs[$last][0] === $item) {
++            $this->runs[$last][1] += $qty;
++        } else {
++            $this->runs[] = [$item, $qty];
++        }
++        $this->count += $qty;
++    }
++    private function sortIfNeeded(): void
++    {
++        if ($this->isSorted) {
++            return;
++        }
++        if (\PHP_VERSION_ID >= 80000) {
++            // A stable sort of runs equals a stable sort of the expanded list: items in a run compare equal.
++            usort($this->runs, static function (array $a, array $b): int {
++                return static::compare($a[0], $b[0]);
++            });
++            $runs = $this->runs;
++        } else {
++            // PHP 7 sorts are not stable: sort the expanded list exactly as the unpatched class did.
++            $list = [];
++            foreach ($this->runs as $run) {
++                for ($q = $run[1]; $q > 0; --$q) {
++                    $list[] = $run[0];
++                }
++            }
++            usort($list, static function (Item $a, Item $b): int {
++                return static::compare($a, $b);
++            });
++            $runs = [];
++            foreach ($list as $item) {
++                $runs[] = [$item, 1];
++            }
++        }
++        $this->runs = [];
++        $this->count = 0;
++        foreach ($runs as $run) {
++            $this->push($run[0], $run[1]);
+         }
++        $this->isSorted = \true;
++    }
++    public function insert(Item $item, int $qty = 1): void
++    {
++        $this->push($item, $qty);
+         $this->isSorted = \false;
+         $this->hasConstrainedItems = $this->hasConstrainedItems || $item instanceof ConstrainedPlacementItem;
+     }
+@@ -75,28 +153,40 @@
+      */
+     public function remove(Item $item): void
+     {
+-        if (!$this->isSorted) {
+-            usort($this->list, [$this, 'compare']);
+-            $this->isSorted = \true;
+-        }
+-        end($this->list);
+-        do {
+-            if (current($this->list) === $item) {
+-                unset($this->list[key($this->list)]);
+-                return;
+-            }
+-        } while (prev($this->list) !== \false);
++        $this->sortIfNeeded();
++        $this->removeTopmost($item);
+     }
+     public function removePackedItems(PackedItemList $packedItemList): void
+     {
+         foreach ($packedItemList as $packedItem) {
+-            end($this->list);
+-            do {
+-                if (current($this->list) === $packedItem->getItem()) {
+-                    unset($this->list[key($this->list)]);
+-                    break;
+-                }
+-            } while (prev($this->list) !== \false);
++            $this->removeTopmost($packedItem->getItem());
++        }
++    }
++    private function removeTopmost(Item $item): void
++    {
++        for ($i = count($this->runs) - 1; $i >= 0; --$i) {
++            if ($this->runs[$i][0] === $item) {
++                $this->takeFromRun($i, 1);
++                return;
++            }
++        }
++    }
++    private function takeFromRun(int $i, int $qty): void
++    {
++        $this->count -= $qty;
++        if ($this->runs[$i][1] > $qty) {
++            $this->runs[$i][1] -= $qty;
++            return;
++        }
++        if ($i === count($this->runs) - 1) {
++            array_pop($this->runs);
++            return;
++        }
++        array_splice($this->runs, $i, 1);
++        // Neighbours may now be the same object.
++        if ($i > 0 && isset($this->runs[$i]) && $this->runs[$i - 1][0] === $this->runs[$i][0]) {
++            $this->runs[$i - 1][1] += $this->runs[$i][1];
++            array_splice($this->runs, $i, 1);
+         }
+     }
+     /**
+@@ -104,25 +194,33 @@
+      */
+     public function extract(): Item
+     {
+-        if (!$this->isSorted) {
+-            usort($this->list, [$this, 'compare']);
+-            $this->isSorted = \true;
++        $this->sortIfNeeded();
++        $last = count($this->runs) - 1;
++        $item = $this->runs[$last][0];
++        $this->takeFromRun($last, 1);
++        return $item;
++    }
++    /**
++     * @internal Remove up to $max copies of the top item if it is $item. Returns how many were removed.
++     */
++    public function extractCopiesOf(Item $item, int $max): int
++    {
++        $this->sortIfNeeded();
++        $last = count($this->runs) - 1;
++        if ($max <= 0 || $last < 0 || $this->runs[$last][0] !== $item) {
++            return 0;
+         }
+-        return array_pop($this->list);
++        $qty = $this->runs[$last][1] < $max ? $this->runs[$last][1] : $max;
++        $this->takeFromRun($last, $qty);
++        return $qty;
+     }
+     /**
+      * @internal
+      */
+     public function top(): Item
+     {
+-        if (!$this->isSorted) {
+-            usort($this->list, [$this, 'compare']);
+-            $this->isSorted = \true;
+-        }
+-        if (PHP_VERSION_ID < 70300) {
+-            return array_slice($this->list, -1, 1)[0];
+-        }
+-        return $this->list[array_key_last($this->list)];
++        $this->sortIfNeeded();
++        return $this->runs[count($this->runs) - 1][0];
+     }
+     /**
+      * @internal
+@@ -130,32 +228,48 @@
+      */
+     public function topN(int $n): self
+     {
+-        if (!$this->isSorted) {
+-            usort($this->list, [$this, 'compare']);
+-            $this->isSorted = \true;
+-        }
+-        $topNList = new self();
+-        $topNList->list = array_slice($this->list, -$n, $n);
+-        $topNList->isSorted = \true;
+-        return $topNList;
++        $this->sortIfNeeded();
++        $taken = [];
++        for ($i = count($this->runs) - 1; $i >= 0 && $n > 0; --$i) {
++            $qty = $this->runs[$i][1] < $n ? $this->runs[$i][1] : $n;
++            $taken[] = [$this->runs[$i][0], $qty];
++            $n -= $qty;
++        }
++        return static::fromRuns($taken);
++    }
++    /**
++     * @internal Sum of item volumes.
++     */
++    public function getVolume(): int
++    {
++        // Packer::getBoxList() used to iterate, which sorts; keep that side effect.
++        $this->sortIfNeeded();
++        $volume = 0;
++        foreach ($this->runs as [$item, $qty]) {
++            $volume += $item->getWidth() * $item->getLength() * $item->getDepth() * $qty;
++        }
++        return $volume;
+     }
+     /**
+      * @return Traversable|Item[]
+      */
+     public function getIterator(): Traversable
+     {
+-        if (!$this->isSorted) {
+-            usort($this->list, [$this, 'compare']);
+-            $this->isSorted = \true;
++        $this->sortIfNeeded();
++        $items = [];
++        for ($i = count($this->runs) - 1; $i >= 0; --$i) {
++            for ($q = $this->runs[$i][1]; $q > 0; --$q) {
++                $items[] = $this->runs[$i][0];
++            }
+         }
+-        return new ArrayIterator(array_reverse($this->list));
++        return new ArrayIterator($items);
+     }
+     /**
+      * Number of items in list.
+      */
+     public function count(): int
+     {
+-        return count($this->list);
++        return $this->count;
+     }
+     /**
+      * Does this list contain items with constrained placement criteria.
+@@ -164,8 +278,8 @@
+     {
+         if (!isset($this->hasConstrainedItems)) {
+             $this->hasConstrainedItems = \false;
+-            foreach ($this->list as $item) {
+-                if ($item instanceof ConstrainedPlacementItem) {
++            foreach ($this->runs as $run) {
++                if ($run[0] instanceof ConstrainedPlacementItem) {
+                     $this->hasConstrainedItems = \true;
+                     break;
+                 }
+diff -ruN a/LayerPacker.php b/LayerPacker.php
+--- a/LayerPacker.php
++++ b/LayerPacker.php
+@@ -79,12 +79,17 @@
+         $z = $startZ;
+         $rowLength = 0;
+         $prevItem = null;
++        // PATCHED: skipped items as runs of [Item, qty], largest first (extraction order).
+         $skippedItems = [];
+         $remainingWeightAllowed = $this->box->getMaxWeight() - $this->box->getEmptyWeight() - $packedItemList->getWeight();
+         while ($items->count() > 0) {
+             $itemToPack = $items->extract();
+             //skip items that will never fit e.g. too heavy
+             if (!$this->checkNonDimensionalConstraints($itemToPack, $remainingWeightAllowed, $packedItemList)) {
++                // PATCHED: the next copies of the same object would fail the same check; drop them together.
++                if (!$itemToPack instanceof ConstrainedItem) {
++                    $items->extractCopiesOf($itemToPack, \PHP_INT_MAX);
++                }
+                 continue;
+             }
+             $orientatedItem = $this->orientatedItemFactory->getBestOrientation($itemToPack, $prevItem, $items, $widthForLayer - $x, $lengthForLayer - $y, $depthForLayer, $rowLength, $x, $y, $z, $packedItemList, $considerStability);
+@@ -105,7 +110,7 @@
+                 $remainingWeightAllowed = $this->box->getMaxWeight() - $this->box->getEmptyWeight() - $packedItemList->getWeight();
+                 // remember may have packed additional items
+                 if ($items->count() === 0 && $skippedItems) {
+-                    $items = ItemList::fromArray(array_merge($skippedItems, iterator_to_array($items)), \true);
++                    $items = ItemList::fromRunsOnTopOf($skippedItems, $items);
+                     $skippedItems = [];
+                 }
+                 continue;
+@@ -113,10 +118,11 @@
+             if ($items->count() > 0) {
+                 // skip for now, move on to the next item
+                 $this->logger->debug("doesn't fit, skipping for now");
+-                $skippedItems[] = $itemToPack;
++                static::addSkipped($skippedItems, $itemToPack, 1);
+                 // abandon here if next item is the same, no point trying to keep going. Last time is not skipped, need that to trigger appropriate reset logic
+                 while ($items->count() > 1 && static::isSameDimensions($itemToPack, $items->top())) {
+-                    $skippedItems[] = $items->extract();
++                    $top = $items->top();
++                    static::addSkipped($skippedItems, $top, $items->extractCopiesOf($top, $items->count() - 1));
+                 }
+                 continue;
+             }
+@@ -128,15 +134,15 @@
+                 $y += $rowLength;
+                 $x = $startX;
+                 $rowLength = 0;
+-                $skippedItems[] = $itemToPack;
+-                $items = ItemList::fromArray($skippedItems, \true);
++                static::addSkipped($skippedItems, $itemToPack, 1);
++                $items = ItemList::fromRuns($skippedItems);
+                 $skippedItems = [];
+                 $prevItem = null;
+                 continue;
+             }
+             $this->logger->debug('no items fit, so starting next vertical layer');
+-            $skippedItems[] = $itemToPack;
+-            $items = ItemList::fromArray(array_merge($skippedItems, iterator_to_array($items)), \true);
++            static::addSkipped($skippedItems, $itemToPack, 1);
++            $items = ItemList::fromRunsOnTopOf($skippedItems, $items);
+             return $layer;
+         }
+         return $layer;
+@@ -153,6 +159,15 @@
+         }
+         return $customConstraintsOK && $itemToPack->getWeight() <= $remainingWeightAllowed;
+     }
++    private static function addSkipped(array &$skippedItems, Item $item, int $qty): void
++    {
++        $last = \count($skippedItems) - 1;
++        if ($last >= 0 && $skippedItems[$last][0] === $item) {
++            $skippedItems[$last][1] += $qty;
++        } else {
++            $skippedItems[] = [$item, $qty];
++        }
++    }
+     /**
+      * Compare two items to see if they have same dimensions.
+      */
+diff -ruN a/Packer.php b/Packer.php
+--- a/Packer.php
++++ b/Packer.php
+@@ -184,10 +184,8 @@
+      */
+     protected function getBoxList(bool $enforceSingleBox = \false): iterable
+     {
+-        $itemVolume = 0;
+-        foreach ($this->items as $item) {
+-            $itemVolume += $item->getWidth() * $item->getLength() * $item->getDepth();
+-        }
++        // PATCHED: O(runs) instead of O(items).
++        $itemVolume = $this->items->getVolume();
+         $preferredBoxes = [];
+         $otherBoxes = [];
+         foreach ($this->boxes as $box) {

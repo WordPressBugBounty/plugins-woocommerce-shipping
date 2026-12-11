@@ -8,7 +8,7 @@
  * - `BulkPurchaseOrder` is what the modal actually renders: a record
  *   plus the placeholder fields (service, cost, status, note)
  *   that WOOSHIP-2133 will fill in for real.
- * - `PackageDisplay`, `BatchSummary`, `AddressGrouping` are small
+ * - `PackageDisplay` and `BatchSummary` are small
  *   value types the display helpers and hooks return.
  */
 
@@ -274,10 +274,20 @@ export const SERVICE_CHEAPEST = '__cheapest__';
 export const SERVICE_FASTEST = '__fastest__';
 
 /**
- * Per-order manual service override (rate id) the merchant picked in a
- * row dropdown; takes precedence over the apply-to-all strategy.
+ * The service the merchant picked in a row dropdown. A re-quote (ship
+ * date, origin) or a signature change gives the same service a new rate
+ * id, so the carrier and the service identify the pick.
  */
-export type ManualServiceSelections = Record< number, string >;
+export type ManualServiceSelection = Pick<
+	OrderRate,
+	'carrierId' | 'serviceId'
+>;
+
+/**
+ * Per-order manual service override; takes precedence over the
+ * apply-to-all strategy.
+ */
+export type ManualServiceSelections = Record< number, ManualServiceSelection >;
 
 /**
  * Aggregated batch totals for the right-hand sidebar.
@@ -288,15 +298,4 @@ export interface BatchSummary {
 	subtotal: number;
 	discount: number;
 	total: number;
-}
-
-/**
- * The largest set of orders shipping to the same destination, used
- * for the "combine into one package?" suggestion. `null` when no
- * group of 2+ exists.
- */
-export interface AddressGrouping {
-	customerName: string;
-	cityState: string;
-	orderIds: number[];
 }

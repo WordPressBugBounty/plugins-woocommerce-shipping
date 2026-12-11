@@ -104,39 +104,7 @@ class WC_Connect_Shipping_Label {
 	}
 
 	protected function get_packaging_from_shipping_method( $shipping_method ) {
-		if ( ! $shipping_method || ! isset( $shipping_method['wcshipping_packages'] ) ) {
-			return array();
-		}
-
-		$packages_data = $shipping_method['wcshipping_packages'];
-		if ( ! $packages_data ) {
-			return array();
-		}
-
-		// WC3 retrieves metadata as non-scalar values.
-		if ( is_array( $packages_data ) ) {
-			return $packages_data;
-		}
-
-		// WC2.6 stores non-scalar values as string, but doesn't deserialize it on retrieval.
-		$packages = maybe_unserialize( $packages_data );
-		if ( is_array( $packages ) ) {
-			return $packages;
-		}
-
-		// legacy WCS stored the labels as JSON.
-		$packages = json_decode( $packages_data, true );
-		if ( $packages ) {
-			return $packages;
-		}
-
-		$packages_data = $this->settings_store->try_recover_invalid_json_string( 'box_id', $packages_data );
-		$packages      = json_decode( $packages_data, true );
-		if ( $packages ) {
-			return $packages;
-		}
-
-		return array();
+		return \Automattic\WCShipping\LabelPurchase\PackageMeta::read( $shipping_method, $this->settings_store );
 	}
 
 	protected function get_packaging_metadata( WC_Order $order ) {

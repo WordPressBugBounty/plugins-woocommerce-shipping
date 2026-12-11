@@ -14,7 +14,6 @@ export { runBatchPurchase } from './batch-purchase';
 export { getBulkLabelsMaxOrders } from './constants';
 export { SERVICE_CHEAPEST, SERVICE_FASTEST } from './types';
 export type {
-	AddressGrouping,
 	AssignablePackage,
 	AutoAssignedPackageResult,
 	AutoAssignedPackagesMap,

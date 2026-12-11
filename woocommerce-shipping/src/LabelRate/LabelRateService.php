@@ -71,9 +71,21 @@ class LabelRateService {
 	public const PRODUCT_IDENTIFIER_KEYS = array( 'code', 'manufacturer_product_id', 'standardized_product_id' );
 
 	/**
-	 * Maximum length of an EU product identifier on a customs item (EasyPost limit).
+	 * Maximum length of an EU product identifier on a customs item.
+	 *
+	 * @deprecated 2.5.3 Each identifier has its own limit; use PRODUCT_IDENTIFIER_MAX_LENGTHS.
 	 */
 	public const PRODUCT_IDENTIFIER_MAX_LENGTH = 64;
+
+	/**
+	 * Maximum length of each EU product identifier on a customs item, matching the strictest carrier:
+	 * USPS caps the SKU (M-PID) and GTIN (S-PID) at 50, EasyPost the manufacturer part number (NS-PID) at 64.
+	 */
+	public const PRODUCT_IDENTIFIER_MAX_LENGTHS = array(
+		'code'                    => 50,
+		'manufacturer_product_id' => 64,
+		'standardized_product_id' => 50,
+	);
 
 	/**
 	 * Class constructor.
@@ -445,7 +457,7 @@ class LabelRateService {
 			// Not sanitize_text_field(): it rewrites valid identifiers such as "AB<12" or "AB%2FCD". The value is
 			// only stored as meta and sent to the Connect Server; the label purchase UI renders it escaped.
 			$value = (string) preg_replace( '/\p{Cc}/u', '', wp_check_invalid_utf8( $item[ $key ] ) );
-			$value = mb_substr( trim( $value ), 0, self::PRODUCT_IDENTIFIER_MAX_LENGTH );
+			$value = mb_substr( trim( $value ), 0, self::PRODUCT_IDENTIFIER_MAX_LENGTHS[ $key ] );
 
 			if ( '' === $value ) {
 				unset( $item[ $key ] );

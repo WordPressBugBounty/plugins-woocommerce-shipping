@@ -112,6 +112,7 @@ use Automattic\WCShipping\Banners\Banners;
 use Automattic\WCShipping\LabelPurchase\EligibilityRESTController;
 use Automattic\WCShipping\Promo\PromoRESTController;
 use Automattic\WCShipping\Promo\PromoService;
+use Automattic\WCShipping\Fulfillments\FulfillmentsPrivacy;
 use Automattic\WCShipping\Fulfillments\FulfillmentsService;
 use Automattic\WCShipping\Fulfillments\ShippingFulfillmentsDataStore;
 use Automattic\WCShipping\RestApi\Routes\V2\Addresses\Controller as AddressesV2Controller;
@@ -760,8 +761,18 @@ class Loader {
 			add_action(
 				'admin_notices',
 				function () {
-					/* translators: %s WC download URL link. */
-					echo '<div class="error"><p><strong>' . sprintf( esc_html__( 'WooCommerce Shipping requires the WooCommerce plugin to be installed and active. You can download %s here.', 'woocommerce-shipping' ), '<a href="https://wordpress.org/plugins/woocommerce/" target="_blank">WooCommerce</a>' ) . '</strong></p></div>';
+					if ( ! current_user_can( 'activate_plugins' ) ) {
+						return;
+					}
+
+					wp_admin_notice(
+						'<strong>' . sprintf(
+							/* translators: %s WC download URL link. */
+							esc_html__( 'WooCommerce Shipping requires the WooCommerce plugin to be installed and active. You can download %s here.', 'woocommerce-shipping' ),
+							'<a href="https://wordpress.org/plugins/woocommerce/" target="_blank">WooCommerce</a>'
+						) . '</strong>',
+						array( 'type' => 'error' )
+					);
 				}
 			);
 
@@ -779,7 +790,14 @@ class Loader {
 			add_action(
 				'admin_notices',
 				function () {
-					echo '<div class="error"><p><strong>' . wp_kses( 'Please update the WooCommerce Shipping & Tax plugin to the latest version to ensure compatibility with WooCommerce Shipping.', 'woocommerce-shipping' ) . '</strong></p></div>';
+					if ( ! current_user_can( 'activate_plugins' ) ) {
+						return;
+					}
+
+					wp_admin_notice(
+						'<strong>' . esc_html__( 'Please update the WooCommerce Shipping & Tax plugin to the latest version to ensure compatibility with WooCommerce Shipping.', 'woocommerce-shipping' ) . '</strong>',
+						array( 'type' => 'error' )
+					);
 				}
 			);
 
@@ -1061,7 +1079,7 @@ class Loader {
 		$this->account_settings                = new WC_Connect_Account_Settings( $settings_store, $payment_methods_store );
 		$shipments_service                     = new ShipmentsService( $settings_store );
 		$this->origin_address_service          = new OriginAddressService();
-		$this->view_service                    = new ViewService( $this->account_settings, $schemas_store );
+		$this->view_service                    = new ViewService( $this->account_settings, $schemas_store, $settings_store );
 		$this->upsdap_carrier_strategy_service = new UPSDAPCarrierStrategyService( $api_client );
 		$this->fedex_carrier_strategy_service  = new FedExCarrierStrategyService( $api_client );
 		FedExTosErrorInterceptor::init();
@@ -1094,6 +1112,7 @@ class Loader {
 		$label_rate_service    = new LabelRateService( $api_client, $logger, $settings_store );
 
 		new WC_Connect_Privacy( $settings_store, $api_client );
+		( new FulfillmentsPrivacy() )->init();
 
 		$this->set_logger( $logger );
 		$this->set_shipping_logger( $shipping_logger );
@@ -1165,7 +1184,9 @@ class Loader {
 		$this->set_settings_pages( $settings_pages );
 		$this->set_help_view( new WC_Connect_Help_View( $schema, $settings, $logger ) );
 		add_action( 'admin_notices', array( WC_Connect_Error_Notice::instance(), 'render_notice' ) );
+		add_action( 'current_screen', array( $this, 'maybe_hide_error_notice' ) );
 		add_action( 'admin_notices', array( $this, 'render_schema_notices' ) );
+		add_filter( 'removable_query_args', array( $this, 'add_notice_dismissal_query_args' ) );
 
 		if ( ! defined( 'NEXT_ADMIN_PLUGIN_DIR' ) ) {
 			// Queue up hooks for data migration admin messages.
@@ -2075,7 +2096,42 @@ class Loader {
 		);
 	}
 
+	/**
+	 * Show the missing weight/dimensions notice to administrators and shop managers on shipping and product screens.
+	 *
+	 * The notice stays hooked through WC_Connect_Error_Notice::render_notice so code that
+	 * removes that callback keeps working; here it is only unhooked where it does not belong.
+	 *
+	 * @param \WP_Screen|mixed $screen The current screen.
+	 */
+	public function maybe_hide_error_notice( $screen ) {
+		$is_product_screen = $screen instanceof \WP_Screen && in_array( $screen->id, array( 'product', 'edit-product' ), true );
+
+		if ( current_user_can( 'manage_woocommerce' ) && ( $is_product_screen || Utils::is_shipping_admin_screen() ) ) {
+			return;
+		}
+
+		remove_action( 'admin_notices', array( WC_Connect_Error_Notice::instance(), 'render_notice' ) );
+	}
+
+	/**
+	 * Remove notice dismissal arguments from the browser URL after processing.
+	 *
+	 * @param mixed $query_args Removable query arguments from earlier filters.
+	 * @return array
+	 */
+	public function add_notice_dismissal_query_args( $query_args ) {
+		$query_args   = is_array( $query_args ) ? $query_args : array();
+		$query_args[] = 'wcshipping-dismiss-server-notice';
+		$query_args[] = 'wcshipping-dismiss-nonce';
+		return $query_args;
+	}
+
 	public function render_schema_notices() {
+		if ( ! current_user_can( 'manage_woocommerce' ) || ! Utils::is_shipping_screen() ) {
+			return;
+		}
+
 		$schemas = $this->get_service_schemas_store()->get_service_schemas();
 		if ( empty( $schemas ) || ! property_exists( $schemas, 'notices' ) || empty( $schemas->notices ) ) {
 			return;
@@ -2092,8 +2148,8 @@ class Loader {
 				// check if the notice is being dismissed right now.
 				if (
 					isset( $_GET['wcshipping-dismiss-server-notice'] )
-					&& isset( $_GET['_wpnonce'] )
-					&& check_admin_referer( 'wcshipping_dismiss_server_notice' )
+					&& isset( $_GET['wcshipping-dismiss-nonce'] )
+					&& check_admin_referer( 'wcshipping_dismiss_server_notice', 'wcshipping-dismiss-nonce' )
 					&& $_GET['wcshipping-dismiss-server-notice'] === $notice->id
 				) {
 					set_transient( 'wcc_notice_dismissed_' . $notice->id, true, MONTH_IN_SECONDS );
@@ -2108,7 +2164,8 @@ class Loader {
 				$link_dismiss = add_query_arg(
 					array(
 						'wcshipping-dismiss-server-notice' => $notice->id,
-						'_wpnonce'                         => wp_create_nonce( 'wcshipping_dismiss_server_notice' ),
+						// Not `_wpnonce`: the HPOS orders page strips it with a redirect before notices render.
+						'wcshipping-dismiss-nonce'         => wp_create_nonce( 'wcshipping_dismiss_server_notice' ),
 					)
 				);
 			}
@@ -2142,7 +2199,7 @@ class Loader {
 					</style>
 					<tr class="plugin-update-tr wcst-deactivated-message">
 						<td colspan="4" class="colspanchange">
-							<div class="notice inline notice-warning" style="border:0; border-left: 5px solid #4AB866; padding: 12px; background-color: #EFF9F1;">
+							<div class="notice inline notice-success notice-alt">
 								<p>%s</p>
 							</div>
 						</td>

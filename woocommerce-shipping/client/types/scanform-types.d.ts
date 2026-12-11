@@ -37,6 +37,8 @@ export interface ReviewResult {
 	not_found: number[];
 	invalid_site: number[];
 	excluded_labels: Partial< Record< string, number[] > >;
+	/** Eligible label IDs keyed by label provider. Empty from an older Connect Server. */
+	eligible_by_provider: Partial< Record< string, number[] > >;
 }
 
 export interface OriginsApiResponse {
@@ -52,6 +54,7 @@ export interface ReviewApiResponse {
 	not_found?: number[];
 	invalid_site?: number[];
 	excluded_labels?: Partial< Record< string, number[] > >;
+	eligible_by_provider?: Partial< Record< string, number[] > >;
 }
 
 export interface CreateApiResponse {

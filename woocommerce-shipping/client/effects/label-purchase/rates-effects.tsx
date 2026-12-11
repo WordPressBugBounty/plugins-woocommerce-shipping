@@ -32,9 +32,9 @@ export const useRatesEffects = ( {
 	const hasValidDimensions = ( pkg: CustomPackage ) => {
 		const { length, width, height } = pkg;
 		return (
-			parseInt( length ?? '0', 10 ) > 0 &&
-			parseInt( width ?? '0', 10 ) > 0 &&
-			parseInt( height ?? '0', 10 ) > 0
+			parseFloat( length ?? '0' ) > 0 &&
+			parseFloat( width ?? '0' ) > 0 &&
+			parseFloat( height ?? '0' ) > 0
 		);
 	};
 

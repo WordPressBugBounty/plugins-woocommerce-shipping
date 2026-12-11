@@ -11,9 +11,10 @@ import {
 } from 'utils';
 import { getCurrentOrderItems } from 'utils/order';
 import {
+	EU_PRODUCT_ID_FORBIDDEN_CHARACTERS,
 	itnMatchingRegex,
 	MAX_ITEM_DESCRIPTION_LENGTH,
-	MAX_PRODUCT_ID_LENGTH,
+	MAX_PRODUCT_ID_LENGTHS,
 } from './constants';
 import {
 	EUProductIdFields,
@@ -32,15 +33,26 @@ export const getEUProductIdErrors = (
 	Record< keyof Omit< EUProductIdFields, 'noStandardizedId' >, string >
 > => {
 	const payload = getEUProductIdPayload( item );
-	const check = ( value: string | undefined, missingMessage: string ) => {
+	const check = (
+		value: string | undefined,
+		missingMessage: string,
+		maxLength: number
+	) => {
 		if ( ! value ) {
 			return missingMessage;
 		}
-		if ( value.length > MAX_PRODUCT_ID_LENGTH ) {
+		if ( value.length > maxLength ) {
 			return sprintf(
 				// translators: %d is the maximum number of characters allowed.
 				__( 'Must be %d characters or fewer.', 'woocommerce-shipping' ),
-				MAX_PRODUCT_ID_LENGTH
+				maxLength
+			);
+		}
+		if ( EU_PRODUCT_ID_FORBIDDEN_CHARACTERS.test( value ) ) {
+			return __(
+				// translators: "[ ] ; =" are the literal characters to remove; keep them unchanged.
+				'Remove [ ] ; = and any tabs or line breaks.',
+				'woocommerce-shipping'
 			);
 		}
 		return undefined;
@@ -52,17 +64,23 @@ export const getEUProductIdErrors = (
 
 	return pickBy(
 		{
-			code: check( payload.code, requiredMessage ),
+			code: check(
+				payload.code,
+				requiredMessage,
+				MAX_PRODUCT_ID_LENGTHS.code
+			),
 			manufacturerProductId: check(
 				payload.manufacturer_product_id,
-				requiredMessage
+				requiredMessage,
+				MAX_PRODUCT_ID_LENGTHS.manufacturerProductId
 			),
 			standardizedProductId: check(
 				payload.standardized_product_id,
 				__(
 					'Enter the GTIN/EAN, or select "No barcode"',
 					'woocommerce-shipping'
-				)
+				),
+				MAX_PRODUCT_ID_LENGTHS.standardizedProductId
 			),
 		},
 		Boolean

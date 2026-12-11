@@ -1,4 +1,20 @@
 /**
+ * Check if the URL has the http or the https scheme.
+ *
+ * @param url
+ *
+ * @return boolean
+ */
+export const isHttpUrl = ( url: string ): boolean => {
+	try {
+		const { protocol } = new URL( url );
+		return protocol === 'http:' || protocol === 'https:';
+	} catch {
+		return false;
+	}
+};
+
+/**
  * Update the browser history state.
  *
  * @param params

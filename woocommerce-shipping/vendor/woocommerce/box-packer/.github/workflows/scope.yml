@@ -1,0 +1,48 @@
+name: Scoped output
+
+on:
+    push:
+        branches:
+            - master
+    pull_request:
+    workflow_dispatch:
+
+jobs:
+    drift:
+        name: lib/ matches the scoper output
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Check out the repository
+              uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+            - name: Set up PHP
+              # 8.3, not the 7.4 floor: php-scoper itself requires PHP ^8.2. The library
+              # still installs against the 7.4 platform pinned in composer.json, so this
+              # only affects the tooling, never the code that ships.
+              uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
+              with:
+                  php-version: '8.3'
+                  coverage: none
+                  tools: composer:v2
+
+            - name: Install dependencies
+              # dvdoug/boxpacker and psr/log are dev dependencies now, and the scoper reads
+              # them out of vendor/ to produce lib/. A --no-dev install has nothing to scope.
+              run: composer install --optimize-autoloader --no-interaction --no-progress
+
+            - name: Regenerate the scoped output
+              run: composer scope
+
+            - name: Fail if lib/ drifted
+              # --ignored=matching because .gitignore's `build` and `vendor` patterns are
+              # unanchored: without it, scoper output landing on such a path is invisible
+              # to both `git add lib` and this check, and ships missing from the package.
+              run: |
+                  if [ -n "$(git status --porcelain --ignored=matching -- lib)" ]; then
+                      echo "::error::lib/ does not match the scoper output. Run 'composer scope' and commit the result."
+                      git --no-pager diff --stat -- lib
+                      git status --porcelain --ignored=matching -- lib
+                      exit 1
+                  fi
+                  echo "lib/ is in sync with scoper.inc.php and the pinned dvdoug/boxpacker + psr/log."

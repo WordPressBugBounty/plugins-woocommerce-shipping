@@ -7,12 +7,12 @@ import type {
 } from 'data/bulk-labels';
 
 /**
- * Sentinel values for the "Apply to all" package dropdown. They sit
- * alongside real package keys, so they use a prefix no package key uses
- * (`AssignablePackage.key` is `custom:…` / `predef:…`).
+ * Sentinel values for the "Apply to all" dropdowns. They sit alongside
+ * real package keys and service values, so they use a prefix no package
+ * key uses (`AssignablePackage.key` is `custom:…` / `predef:…`).
  */
 export const AUTO_PACKAGE_VALUE = '__auto__';
-export const MANUAL_PACKAGE_VALUE = '__manual__';
+export const MANUAL_SELECTION_VALUE = '__manual__';
 export const DEFAULT_BATCH_PACKAGE_ID = 'default_box';
 
 /**

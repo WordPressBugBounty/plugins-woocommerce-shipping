@@ -400,7 +400,7 @@ class OrdersShippingContextRESTController extends WCShippingRESTController {
 	 * native arrays (WC3+), serialized strings (WC2.6), legacy JSON, and
 	 * the invalid-JSON recovery branch.
 	 *
-	 * Mirrors `View::get_packaging_from_shipping_method()` so the modal
+	 * Shares the package decoder with the single-order view so the modal
 	 * sees the chosen package for orders where the meta was stored in any
 	 * of those formats.
 	 *
@@ -408,42 +408,6 @@ class OrdersShippingContextRESTController extends WCShippingRESTController {
 	 * @return array
 	 */
 	private function parse_packages_meta( $shipping_method ): array {
-		if ( ! $shipping_method || ! isset( $shipping_method['wcshipping_packages'] ) ) {
-			return array();
-		}
-
-		$packages_data = $shipping_method['wcshipping_packages'];
-		if ( ! $packages_data ) {
-			return array();
-		}
-
-		// WC3 retrieves metadata as non-scalar values.
-		if ( is_array( $packages_data ) ) {
-			return $packages_data;
-		}
-
-		// WC2.6 stores non-scalar values as string, but doesn't deserialize it on retrieval.
-		$packages = maybe_unserialize( $packages_data );
-		if ( is_array( $packages ) ) {
-			return $packages;
-		}
-
-		// Legacy WCS stored the labels as JSON.
-		$packages = json_decode( $packages_data, true );
-		if ( $packages ) {
-			return $packages;
-		}
-
-		// One last attempt: ask the settings store to recover malformed
-		// JSON we've seen in the wild.
-		if ( $this->settings_store ) {
-			$recovered = $this->settings_store->try_recover_invalid_json_string( 'box_id', $packages_data );
-			$packages  = json_decode( $recovered, true );
-			if ( $packages ) {
-				return $packages;
-			}
-		}
-
-		return array();
+		return PackageMeta::read( $shipping_method, $this->settings_store );
 	}
 }

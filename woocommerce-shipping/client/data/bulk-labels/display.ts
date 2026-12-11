@@ -10,7 +10,6 @@
 
 import { __, sprintf } from '@wordpress/i18n';
 import type {
-	AddressGrouping,
 	AssignablePackage,
 	AutoAssignedPackageResult,
 	AutoAssignedPackagesMap,
@@ -198,11 +197,8 @@ const buildAddressGroups = (
 			order.destination?.postcode?.trim() ?? '',
 		];
 
-		// Only group orders that share a full address. Earlier we joined
-		// the parts and checked for an overall non-empty string, which
-		// matched orders sharing only city + postcode (e.g. "|City|12345"),
-		// which is not "the same address" and would mis-suggest combining
-		// unrelated orders.
+		// A group needs a full address. Orders that share only the city and
+		// the postcode do not have the same address.
 		if ( parts.some( ( p ) => p === '' ) ) {
 			return;
 		}
@@ -304,45 +300,6 @@ export const buildBulkPurchaseOrders = (
 			auto_assigned: autoAssigned,
 		};
 	} );
-};
-
-/**
- * Find the largest set of orders shipping to the exact same destination.
- * Powers the "X orders ship to the same address. Combine?" suggestion.
- */
-export const findLargestAddressGroup = (
-	orders: OrderShippingContext[]
-): AddressGrouping | null => {
-	const groups = buildAddressGroups( orders );
-	let best: number[] = [];
-	let bestId: number | null = null;
-
-	groups.forEach( ( others, id ) => {
-		const fullGroup = [ id, ...others ];
-		if ( fullGroup.length > best.length ) {
-			best = fullGroup;
-			bestId = id;
-		}
-	} );
-
-	if ( bestId === null || best.length < 2 ) {
-		return null;
-	}
-
-	const sample = orders.find( ( o ) => o.order_id === bestId );
-	if ( ! sample ) {
-		return null;
-	}
-
-	const cityState = [ sample.destination?.city, sample.destination?.state ]
-		.filter( Boolean )
-		.join( ', ' );
-
-	return {
-		customerName: sample.customer_name ?? '',
-		cityState,
-		orderIds: best.sort( ( a, b ) => a - b ),
-	};
 };
 
 /**

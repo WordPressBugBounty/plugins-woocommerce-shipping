@@ -5,13 +5,14 @@
 	"license": "GPL-2.0-or-later",
 	"require": {
 		"php": ">=7.4",
-		"automattic/jetpack-redirect": "^4.0.0",
-		"automattic/jetpack-status": "^7.0.1"
+		"automattic/jetpack-feature-flags": "^0.2.1",
+		"automattic/jetpack-redirect": "^4.0.1",
+		"automattic/jetpack-status": "^7.1.2"
 	},
 	"require-dev": {
 		"yoast/phpunit-polyfills": "^4.0.0",
-		"automattic/jetpack-logo": "^4.0.0",
-		"automattic/phpunit-select-config": "^1.0.11"
+		"automattic/jetpack-logo": "^4.0.2",
+		"automattic/phpunit-select-config": "^1.0.12"
 	},
 	"suggest": {
 		"automattic/jetpack-autoloader": "Allow for better interoperability with other plugins that use this package."
@@ -31,6 +32,8 @@
 		"phpunit": [
 			"phpunit-select-config phpunit.#.xml.dist --colors=always"
 		],
+		"test-js": "pnpm run test",
+		"test-js-coverage": "pnpm run test-coverage",
 		"test-php": "@composer phpunit",
 		"test-php-coverage": "php -dpcov.directory=. ./vendor/bin/phpunit-select-config phpunit.#.xml.dist --coverage-php \"$COVERAGE_DIR/php.cov\"",
 		"watch": [
@@ -41,14 +44,13 @@
 	"minimum-stability": "dev",
 	"prefer-stable": true,
 	"extra": {
-		"autotagger": true,
 		"mirror-repo": "Automattic/jetpack-admin-ui",
 		"textdomain": "jetpack-admin-ui",
 		"changelogger": {
 			"link-template": "https://github.com/Automattic/jetpack-admin-ui/compare/${old}...${new}"
 		},
 		"branch-alias": {
-			"dev-trunk": "0.11.x-dev"
+			"dev-trunk": "0.16.x-dev"
 		},
 		"dependencies": {
 			"test-only": [

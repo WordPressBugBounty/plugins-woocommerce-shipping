@@ -1,6 +1,10 @@
-import { Button, ToggleControl } from '@wordpress/components';
+import { Button, ExternalLink, ToggleControl } from '@wordpress/components';
 import { __, sprintf, _n } from '@wordpress/i18n';
-import { useState } from '@wordpress/element';
+import { createInterpolateElement, useState } from '@wordpress/element';
+import { settingsPageUrl } from 'components/label-purchase/constants';
+import { isHttpUrl } from 'utils';
+import { usePaymentMethod } from './use-payment-method';
+import type { BulkPaymentMethod } from './use-payment-method';
 import { ShipFrom } from './ship-from';
 import type { ShipFromProps } from './ship-from';
 
@@ -17,6 +21,66 @@ interface BatchSummaryProps {
 
 const formatCurrency = ( value: number ): string => `$${ value.toFixed( 2 ) }`;
 
+/**
+ * The prompt for a site with no selected payment method. It has the same
+ * cases as the single label purchase flow: add a card, choose a card, or
+ * ask the site administrator.
+ */
+const PaymentMethodPrompt = ( { payment }: { payment: BulkPaymentMethod } ) => {
+	if ( payment.canManagePayments === undefined ) {
+		return (
+			<>
+				{ __(
+					'A payment method is required to purchase shipping labels.',
+					'woocommerce-shipping'
+				) }
+			</>
+		);
+	}
+
+	if ( ! payment.canManagePayments ) {
+		return (
+			<>
+				{ payment.hasPaymentMethod
+					? __(
+							'Please contact your site administrator to set a default payment method.',
+							'woocommerce-shipping'
+					  )
+					: __(
+							'Please contact your site administrator to add a payment method.',
+							'woocommerce-shipping'
+					  ) }
+			</>
+		);
+	}
+
+	return payment.hasPaymentMethod
+		? createInterpolateElement(
+				__(
+					'To purchase these shipping labels, <a>choose a credit card</a>.',
+					'woocommerce-shipping'
+				),
+				{ a: <ExternalLink href={ settingsPageUrl }> </ExternalLink> }
+		  )
+		: createInterpolateElement(
+				__(
+					'To purchase these shipping labels, <a>add a credit card to your account</a>.',
+					'woocommerce-shipping'
+				),
+				{
+					a:
+						payment.addPaymentMethodUrl &&
+						isHttpUrl( payment.addPaymentMethodUrl ) ? (
+							<ExternalLink href={ payment.addPaymentMethodUrl }>
+								{ ' ' }
+							</ExternalLink>
+						) : (
+							<span />
+						),
+				}
+		  );
+};
+
 const BatchSummary = ( {
 	readyCount,
 	needsFixCount,
@@ -29,6 +93,8 @@ const BatchSummary = ( {
 	// The counts and the totals are not known while rates are in flight.
 	// An en dash replaces each value. It is hidden from assistive technology.
 	const pending = <span aria-hidden="true">–</span>;
+	const payment = usePaymentMethod();
+	const { paymentMethod } = payment;
 
 	return (
 		<section className="bulk-purchase-modal__sidebar-card">
@@ -80,37 +146,63 @@ const BatchSummary = ( {
 					<dd>{ isQuoting ? pending : formatCurrency( total ) }</dd>
 				</div>
 			</dl>
-			<div className="bulk-purchase-modal__charging">
-				{ /* Placeholder card brand + last-four. Real payment data lands in WOOSHIP-2133. Left untranslated so dummy strings don't enter the translation memory. */ }
-				💳 Charging Visa ·· 4242
-				<a
-					href="#change-card"
-					className="bulk-purchase-modal__charging-link"
-					onClick={ ( e ) => e.preventDefault() }
-				>
-					{ __( 'Change in settings.', 'woocommerce-shipping' ) }
-				</a>
-			</div>
-			<Button
-				variant="primary"
-				className="bulk-purchase-modal__purchase-button"
-				onClick={ onPurchase }
-				disabled={ isQuoting || readyCount === 0 }
-			>
-				{ isQuoting
-					? __( 'Fetching rates…', 'woocommerce-shipping' )
-					: sprintf(
-							/* translators: 1: number of ready labels, 2: total cost */
-							_n(
-								'Purchase %1$d label · %2$s',
-								'Purchase %1$d labels · %2$s',
-								readyCount,
+			{ payment.isLoading && (
+				<div className="bulk-purchase-modal__charging">
+					{ __( 'Fetching payment method…', 'woocommerce-shipping' ) }
+				</div>
+			) }
+			{ ! payment.isLoading && ! payment.hasSelectedPaymentMethod && (
+				<div className="bulk-purchase-modal__charging" role="alert">
+					<span>
+						<PaymentMethodPrompt payment={ payment } />
+					</span>
+				</div>
+			) }
+			{ ! payment.isLoading && paymentMethod && (
+				<div className="bulk-purchase-modal__charging">
+					💳{ ' ' }
+					{ sprintf(
+						/* translators: 1: card type (e.g. Visa), 2: last four digits of the card number */
+						__( 'Charging %1$s ·· %2$s', 'woocommerce-shipping' ),
+						paymentMethod.card_type.charAt( 0 ).toUpperCase() +
+							paymentMethod.card_type.slice( 1 ),
+						paymentMethod.card_digits
+					) }
+					{ payment.canManagePayments && (
+						<ExternalLink
+							href={ settingsPageUrl }
+							className="bulk-purchase-modal__charging-link"
+						>
+							{ __(
+								'Change in settings.',
 								'woocommerce-shipping'
-							),
-							readyCount,
-							formatCurrency( total )
-					  ) }
-			</Button>
+							) }
+						</ExternalLink>
+					) }
+				</div>
+			) }
+			{ ! payment.isLoading && payment.hasSelectedPaymentMethod && (
+				<Button
+					variant="primary"
+					className="bulk-purchase-modal__purchase-button"
+					onClick={ onPurchase }
+					disabled={ isQuoting || readyCount === 0 }
+				>
+					{ isQuoting
+						? __( 'Fetching rates…', 'woocommerce-shipping' )
+						: sprintf(
+								/* translators: 1: number of ready labels, 2: total cost */
+								_n(
+									'Purchase %1$d label · %2$s',
+									'Purchase %1$d labels · %2$s',
+									readyCount,
+									'woocommerce-shipping'
+								),
+								readyCount,
+								formatCurrency( total )
+						  ) }
+				</Button>
+			) }
 			<p className="bulk-purchase-modal__purchase-footnote">
 				{ __(
 					"After purchase, we'll merge all labels into a single PDF for printing.",

@@ -15,7 +15,7 @@ export type DestinationAddressModalFocusField =
 	( typeof DESTINATION_ADDRESS_MODAL_FOCUS_FIELD )[ keyof typeof DESTINATION_ADDRESS_MODAL_FOCUS_FIELD ];
 
 export const requestDestinationAddressModal = (
-	focusField: DestinationAddressModalFocusField = DESTINATION_ADDRESS_MODAL_FOCUS_FIELD.PHONE
+	focusField: DestinationAddressModalFocusField | null = DESTINATION_ADDRESS_MODAL_FOCUS_FIELD.PHONE
 ) => {
 	if ( typeof window === 'undefined' ) {
 		return;

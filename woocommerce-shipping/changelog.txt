@@ -1,5 +1,32 @@
 *** WooCommerce Shipping Changelog ***
 
+= 2.5.3 - 2026-12-10 =
+* Tweak - Replace bundled components with WordPress core components.
+* Fix   - Show why a SCAN Form could not be created when none of the selected labels can be added, instead of a generic message.
+* Fix   - Bound shared shipping package metadata so oversized values cannot exhaust memory when labels are read.
+* Fix   - Allow page caches to cache non-shipping pages when another plugin makes an internal REST API request.
+* Fix   - Keep dismissed server notices hidden on the HPOS orders page.
+* Tweak - Show WooCommerce Shipping admin notices only on shipping, order, and plugin screens, and only to administrators and shop managers.
+* Fix   - Name the WordPress.com account a card must be added to when the label purchase screen still can't find one, instead of spinning forever.
+* Tweak - WordPress 7.2 Compatibility.
+* Fix   - Give the savings notice in the label purchase screen even padding and space below the total, keep the order details aligned below the shipment tabs, and stop shipment tab checkmarks overlapping their labels.
+* Fix   - Flag a SKU or GTIN/EAN longer than 50 characters on EU customs items in the label purchase screen, instead of failing when rates are fetched.
+* Fix   - Flag EU product identifiers containing [ ] ; = or line breaks in the label purchase screen, instead of failing when the label is bought.
+* Fix   - Show the invalid EU product ID error as it is when buying a label, instead of a generic server error.
+* Dev   - Update the number formatting library used for prices, and development dependencies, to patched versions.
+* Fix   - Try to connect to WordPress.com again each time the Connect button is clicked, instead of repeating the error from an earlier failed attempt.
+* Tweak - Update the Jetpack Connection package to 9.19.0.
+* Fix   - Safely decode legacy shipping package metadata.
+* Fix   - Warn about city/postcode mismatches and unverified addresses before label purchase.
+* Fix   - Refresh rates when an envelope's size or weight changes.
+* Fix   - Stop a SCAN Form batch that mixes labels from different USPS label services before it is submitted, and list the labels in each group.
+* Fix   - Stop offering return labels when creating a USPS SCAN Form.
+* Fix   - Erase the shipping label address and tracking number from an order's fulfillments when its personal data is erased.
+* Fix   - Stop counting and listing refunded items on the shipping label screens.
+* Fix   - Stop a very long customer street address from freezing the label purchase screen.
+* Tweak - WooCommerce 11.4 Compatibility.
+* Fix   - Show why a label purchase failed when the label purchase screen is opened again, instead of an empty form with no error.
+
 = 2.5.2 - 2026-11-18 =
 * Fix   - Only let site administrators connect the store to WordPress.com; only its WordPress.com connection owner can accept the Terms of Service.
 * Fix   - Improve permission checks for address verification.

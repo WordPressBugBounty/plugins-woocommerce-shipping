@@ -67,12 +67,13 @@ class WC_Connect_API_Client_Live extends WC_Connect_API_Client {
 			wc_set_time_limit( $http_timeout + 10 );
 		}
 		$args = array(
-			'headers'     => $headers,
-			'method'      => $method,
-			'body'        => $body,
-			'redirection' => 0,
-			'compress'    => true,
-			'timeout'     => $http_timeout,
+			'headers'             => $headers,
+			'method'              => $method,
+			'body'                => $body,
+			'redirection'         => 0,
+			'compress'            => true,
+			'timeout'             => $http_timeout,
+			'limit_response_size' => PdfResponse::MAX_BYTES,
 		);
 		$args = apply_filters( 'wcshipping_request_args', $args );
 

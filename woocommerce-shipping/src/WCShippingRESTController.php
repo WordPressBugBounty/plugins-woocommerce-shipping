@@ -153,11 +153,6 @@ abstract class WCShippingRESTController extends WC_REST_Controller {
 	 * Attach a hook to prevent API from being cached.
 	 */
 	public static function prevent_route_caching() {
-		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
-				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- WP-Super-Cache constant.
-				define( 'DONOTCACHEPAGE', true );
-		}
-
 		// Prevent our REST API endpoint responses from being added to browser cache
 		add_filter( 'rest_post_dispatch', array( __CLASS__, 'exclude_namespace_from_cache' ), PHP_INT_MAX, 3 );
 	}
@@ -180,6 +175,12 @@ abstract class WCShippingRESTController extends WC_REST_Controller {
 
 		// Check if the requested route falls under our namespace
 		if ( strpos( $request->get_route(), $namespace ) === 0 ) {
+			// Internal REST requests must not disable caching for the enclosing page.
+			if ( defined( 'REST_REQUEST' ) && REST_REQUEST && ! defined( 'DONOTCACHEPAGE' ) ) {
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- WP-Super-Cache constant.
+				define( 'DONOTCACHEPAGE', true );
+			}
+
 			// Get no-cache headers
 			$nocache_headers = wp_get_nocache_headers();
 

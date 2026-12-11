@@ -350,19 +350,19 @@ class LabelRateRESTController extends WCShippingRESTController {
 			'code'                    => array(
 				'description' => __( 'Merchant SKU of this item (EU M-PID). Optional.', 'woocommerce-shipping' ),
 				'type'        => 'string',
-				'maxLength'   => LabelRateService::PRODUCT_IDENTIFIER_MAX_LENGTH,
+				'maxLength'   => LabelRateService::PRODUCT_IDENTIFIER_MAX_LENGTHS['code'],
 				'context'     => array( 'view', 'edit' ),
 			),
 			'manufacturer_product_id' => array(
 				'description' => __( 'Manufacturer part number of this item (EU NS-PID). Optional.', 'woocommerce-shipping' ),
 				'type'        => 'string',
-				'maxLength'   => LabelRateService::PRODUCT_IDENTIFIER_MAX_LENGTH,
+				'maxLength'   => LabelRateService::PRODUCT_IDENTIFIER_MAX_LENGTHS['manufacturer_product_id'],
 				'context'     => array( 'view', 'edit' ),
 			),
 			'standardized_product_id' => array(
 				'description' => __( 'GTIN/EAN of this item, or Y081 when it has no barcode (EU S-PID). Optional.', 'woocommerce-shipping' ),
 				'type'        => 'string',
-				'maxLength'   => LabelRateService::PRODUCT_IDENTIFIER_MAX_LENGTH,
+				'maxLength'   => LabelRateService::PRODUCT_IDENTIFIER_MAX_LENGTHS['standardized_product_id'],
 				'context'     => array( 'view', 'edit' ),
 			),
 		);
@@ -619,9 +619,10 @@ class LabelRateRESTController extends WCShippingRESTController {
 				$shape_errors[ $key ] = new WP_Error(
 					'invalid_order_shape',
 					sprintf(
-						/* translators: %d: maximum number of characters */
-						__( 'EU product identifiers must be strings of %d characters or fewer.', 'woocommerce-shipping' ),
-						LabelRateService::PRODUCT_IDENTIFIER_MAX_LENGTH
+						/* translators: 1: maximum characters in the SKU and GTIN/EAN, 2: maximum characters in the manufacturer part number */
+						__( 'EU product identifiers must be strings of up to %1$d characters for the SKU and GTIN/EAN, and %2$d for the manufacturer part number.', 'woocommerce-shipping' ),
+						LabelRateService::PRODUCT_IDENTIFIER_MAX_LENGTHS['code'],
+						LabelRateService::PRODUCT_IDENTIFIER_MAX_LENGTHS['manufacturer_product_id']
 					)
 				);
 				continue;
@@ -634,7 +635,7 @@ class LabelRateRESTController extends WCShippingRESTController {
 	}
 
 	/**
-	 * Whether any customs item carries an EU product identifier that is not a string or is over the length limit.
+	 * Whether any customs item carries an EU product identifier that is not a string or is over its length limit.
 	 * The single-rate route enforces this through its schema; the batch route has none.
 	 *
 	 * @param array $packages Order packages.
@@ -649,7 +650,7 @@ class LabelRateRESTController extends WCShippingRESTController {
 				}
 				foreach ( LabelRateService::PRODUCT_IDENTIFIER_KEYS as $key ) {
 					if ( array_key_exists( $key, $item )
-						&& ( ! is_string( $item[ $key ] ) || mb_strlen( $item[ $key ] ) > LabelRateService::PRODUCT_IDENTIFIER_MAX_LENGTH ) ) {
+						&& ( ! is_string( $item[ $key ] ) || mb_strlen( $item[ $key ] ) > LabelRateService::PRODUCT_IDENTIFIER_MAX_LENGTHS[ $key ] ) ) {
 						return true;
 					}
 				}

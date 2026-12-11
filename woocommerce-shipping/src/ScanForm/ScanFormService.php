@@ -299,7 +299,7 @@ class ScanFormService {
 	 *
 	 * Example errors:
 	 * - "Already manifested (9): Label ID: 54321 (Shipment: shp_xxx), Label ID: 54322 (Shipment: shp_yyy)"
-	 * - "No valid labels found. Labels must have EasyPost shipment IDs (shp_*) and be less than 90 days old."
+	 * - "No valid labels found. The selected labels cannot be added to a SCAN Form."
 	 *
 	 * @param string $error_message The error message from the API.
 	 * @param array  $submitted_labels All label IDs that were submitted.
@@ -358,6 +358,8 @@ class ScanFormService {
 	 * - Label must not be refunded
 	 * - Label must have a tracking number
 	 * - Label must be in created/purchased status
+	 * - Label must not be a return label: the customer mails it later, from
+	 *   their own address, so it cannot go on the merchant's SCAN Form
 	 *
 	 * Note: Shipping date check (10 days) is done separately in the main loops.
 	 *
@@ -383,6 +385,11 @@ class ScanFormService {
 
 		// Must not be refunded.
 		if ( isset( $label['refund'] ) ) {
+			return false;
+		}
+
+		// Must not be a return label.
+		if ( ! empty( $label['is_return'] ) ) {
 			return false;
 		}
 

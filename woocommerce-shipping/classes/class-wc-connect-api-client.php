@@ -314,10 +314,10 @@ abstract class WC_Connect_API_Client {
 	 *
 	 * @param $request
 	 *
-	 * @return object|WP_Error
+	 * @return array|WP_Error
 	 */
 	public function get_labels_preview_pdf( $request ) {
-		return $this->request( 'POST', 'shipping/labels/preview', $request );
+		return PdfResponse::validate( $this->request( 'POST', 'shipping/labels/preview', $request ) );
 	}
 
 	/**
@@ -325,10 +325,10 @@ abstract class WC_Connect_API_Client {
 	 *
 	 * @param $request
 	 *
-	 * @return object|WP_Error
+	 * @return array|WP_Error
 	 */
 	public function get_labels_print_pdf( $request ) {
-		return $this->request( 'POST', 'shipping/labels/print', $request );
+		return PdfResponse::validate( $this->request( 'POST', 'shipping/labels/print', $request ) );
 	}
 
 	/**
@@ -336,10 +336,10 @@ abstract class WC_Connect_API_Client {
 	 *
 	 * @param $request
 	 *
-	 * @return object|WP_Error
+	 * @return array|WP_Error
 	 */
 	public function get_packing_slip_pdf( $request ) {
-		return $this->request( 'POST', 'shipping/packing-slip/pdf', $request );
+		return PdfResponse::validate( $this->request( 'POST', 'shipping/packing-slip/pdf', $request ) );
 	}
 
 	/**

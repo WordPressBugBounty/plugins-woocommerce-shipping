@@ -7,6 +7,8 @@ export interface ApplyOption {
 	value: string;
 	/** Optional leading visual (e.g. a carrier logo) shown left of the label. */
 	icon?: ReactNode;
+	/** Shows a state that the user can't pick. The entry keeps the focus order. */
+	disabled?: boolean;
 }
 
 interface ApplyDropdownProps {
@@ -15,10 +17,12 @@ interface ApplyDropdownProps {
 	label?: string;
 	value: string;
 	onSelect: ( value: string ) => void;
-	/** Accessible name for the toggle when there's no visible `label`. */
+	/** Screen reader name of the toggle, read before its value, when there's no visible `label`. */
 	ariaLabel?: string;
 	/** Shown in the compact toggle when nothing is selected yet. */
 	placeholder?: string;
+	/** Id of the element that describes the toggle. */
+	describedBy?: string;
 }
 
 /**
@@ -35,6 +39,7 @@ export const ApplyDropdown = ( {
 	onSelect,
 	ariaLabel,
 	placeholder,
+	describedBy,
 }: ApplyDropdownProps ): ReactNode => {
 	const selectedOption = options.find( ( option ) => option.value === value );
 	const displayLabel = selectedOption?.label ?? placeholder ?? value;
@@ -51,7 +56,11 @@ export const ApplyDropdown = ( {
 					}
 					onClick={ onToggle }
 					aria-expanded={ isOpen }
-					label={ ariaLabel }
+					aria-describedby={ describedBy }
+					// `label` sets `aria-label`, which replaces the visible text
+					// for a screen reader. It holds the value so the selection
+					// is read.
+					label={ ariaLabel && `${ ariaLabel }, ${ displayLabel }` }
 				>
 					{ isToolbarStyle ? (
 						<>
@@ -85,7 +94,11 @@ export const ApplyDropdown = ( {
 						<MenuItem
 							key={ option.value }
 							isSelected={ option.value === value }
+							aria-disabled={ option.disabled }
 							onClick={ () => {
+								if ( option.disabled ) {
+									return;
+								}
 								onSelect( option.value );
 								onClose();
 							} }

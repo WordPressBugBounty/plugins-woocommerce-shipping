@@ -17,6 +17,17 @@ use Automattic\WooCommerce\StoreApi\Utilities\ValidationUtils;
 class AddressUtils {
 
 	/**
+	 * Longest street line `separate_address_lines()` still splits, in bytes.
+	 *
+	 * Checkout and the Store API do not cap `address_1`, and the split's
+	 * regular expressions backtrack on a long street line. The client mirrors
+	 * this bound.
+	 *
+	 * @var int
+	 */
+	public const ADDRESS_1_SPLIT_MAX_LENGTH = 500;
+
+	/**
 	 * Longest secondary line `separate_address_lines()` still splits, in bytes.
 	 *
 	 * Checkout and the Store API do not cap `address_2`, and the split builds
@@ -351,6 +362,10 @@ class AddressUtils {
 		$line_2 = trim( $line_2 );
 
 		if ( '' === $line_2 || '' === $line_1 ) {
+			return array( $line_1, $line_2 );
+		}
+
+		if ( strlen( $line_1 ) > self::ADDRESS_1_SPLIT_MAX_LENGTH ) {
 			return array( $line_1, $line_2 );
 		}
 

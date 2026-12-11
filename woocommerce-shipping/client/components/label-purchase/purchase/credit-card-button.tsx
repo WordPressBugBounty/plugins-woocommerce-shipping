@@ -6,20 +6,23 @@ import {
 	__experimentalText as Text,
 	__experimentalSpacer as Spacer,
 } from '@wordpress/components';
-import { useLabelPurchaseContext } from 'context/label-purchase';
 import {
 	createPortal,
 	useCallback,
+	useEffect,
 	useRef,
 	useState,
 } from '@wordpress/element';
 import { STATUS_NOTICES_CONTAINER_ID } from './error-placement';
+import { useSettingsRefresh } from './use-settings-refresh';
 
 interface CreditCardButtonProps {
 	url: string;
 	disabled?: boolean;
 	buttonLabel: string;
 	buttonDescription: ( onChooseCard: () => void ) => React.JSX.Element;
+	/** Shown if the button is still needed after returning from `url`. */
+	notFoundMessage?: string;
 	nextDesign?: boolean;
 }
 
@@ -28,37 +31,42 @@ export const CreditCardButton = ( {
 	disabled,
 	buttonLabel,
 	buttonDescription,
+	notFoundMessage,
 	nextDesign = false,
 }: CreditCardButtonProps ) => {
-	const {
-		account: { refreshSettings },
-	} = useLabelPurchaseContext();
 	const creditCardWindow = useRef< Window | null >( null );
-	const [ isRefreshing, updateIsRefreshing ] = useState( false );
+	const [ isAwaitingReturn, setIsAwaitingReturn ] = useState( false );
+	const { refresh, isRefreshing, hasRefreshed } = useSettingsRefresh();
 
-	const onVisibilityChange = useCallback( async () => {
-		if ( ! document.hidden ) {
-			/**
-			 * One a refresh request is sent, the button should stay in loading
-			 * state and isRefreshing should never be set to false as the UI logic
-			 * will remove the button completely when the refresh is done
-			 */
-			updateIsRefreshing( true );
-			await refreshSettings();
+	// `refresh` changes with every settings update, so listening from here
+	// swaps the old listener out instead of stacking another on each click.
+	useEffect( () => {
+		if ( ! isAwaitingReturn ) {
+			return;
 		}
 
-		if ( creditCardWindow?.current?.closed ) {
+		const onVisibilityChange = () => {
+			if ( ! document.hidden ) {
+				refresh();
+			}
+
+			if ( creditCardWindow.current?.closed ) {
+				setIsAwaitingReturn( false );
+			}
+		};
+
+		document.addEventListener( 'visibilitychange', onVisibilityChange );
+		return () =>
 			document.removeEventListener(
 				'visibilitychange',
 				onVisibilityChange
 			);
-		}
-	}, [ refreshSettings ] );
+	}, [ isAwaitingReturn, refresh ] );
 
 	const onChooseCard = useCallback( () => {
 		creditCardWindow.current = window.open( url );
-		document.addEventListener( 'visibilitychange', onVisibilityChange );
-	}, [ url, onVisibilityChange ] );
+		setIsAwaitingReturn( true );
+	}, [ url ] );
 	const portal = document.getElementById( STATUS_NOTICES_CONTAINER_ID );
 	return nextDesign && portal ? (
 		createPortal(
@@ -101,6 +109,11 @@ export const CreditCardButton = ( {
 			<div className="purchase-section__explanation">
 				{ buttonDescription( onChooseCard ) }
 			</div>
+			{ hasRefreshed && ! isRefreshing && notFoundMessage && (
+				<Notice status="error" isDismissible={ false }>
+					{ notFoundMessage }
+				</Notice>
+			) }
 		</>
 	);
 };

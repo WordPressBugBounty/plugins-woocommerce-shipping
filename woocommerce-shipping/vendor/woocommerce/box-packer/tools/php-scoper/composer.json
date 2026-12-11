@@ -1,0 +1,11 @@
+{
+  "description": "php-scoper lives in its own Composer project on purpose: it requires PHP ^8.2, while the root composer.lock is pinned to the PHP 7.4 platform because that lock ships inside every consuming extension's vendor/ directory. Keeping the two separate lets the scoper run on a modern PHP without raising the library's own floor.",
+  "require": {
+    "humbug/php-scoper": "^0.18.19"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "config": {
+    "sort-packages": true
+  }
+}

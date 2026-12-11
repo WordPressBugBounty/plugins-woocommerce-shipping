@@ -9,4 +9,6 @@ export interface PurchaseMeta {
 	master_user_wpcom_login: string;
 	add_payment_method_url: string;
 	payment_methods: Array< PaymentMethod >;
+	/** Set when the saved cards couldn't be fetched, so `payment_methods` may be stale. */
+	warnings?: { payment_methods: string | false };
 }
